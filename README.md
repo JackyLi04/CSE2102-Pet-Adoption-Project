@@ -1,1 +1,7 @@
 # cse-2102-fall24-Team11
+Jacky Li - jvl22001
+
+
+
+Trello Link:
+https://trello.com/invite/b/66eb006a9e7be0c5aaaa9ff3/ATTIf0cdedfe794baf1430b6dbb592f8bb0dB302DD85/cse-2102-group-project

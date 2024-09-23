@@ -1,6 +1,6 @@
 # cse-2102-fall24-Team11
 Jacky Li - jvl22001
-
+Alejandro Reilly - alr20020
 
 
 Trello Link:

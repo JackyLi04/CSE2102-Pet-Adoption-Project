@@ -113,7 +113,7 @@
                 </mxCell>
                 <mxCell id="25" value="&lt;font size=&quot;1&quot;&gt;Web App diplays&lt;br&gt;appointment&lt;br&gt;request status&lt;br&gt;&lt;/font&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="24">
                     <mxGeometry x="-0.3343" y="2" relative="1" as="geometry">
-                        <mxPoint x="27" y="31" as="offset"/>
+                        <mxPoint x="24" y="31" as="offset"/>
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="45" value="" style="edgeStyle=none;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;entryX=0.113;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.113;exitY=0.007;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1">

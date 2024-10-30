@@ -1,3 +1,7 @@
+"""
+main.py that contains all routes
+"""
+
 from flask import Flask, jsonify, request
 
 #admin helper function imports
@@ -30,6 +34,15 @@ def post_db_query():
 # user routes
 @app.route('/api/login', methods=['POST'])
 def login():
+    """
+    Handle user login by verifying credentials.
+
+    Expects a JSON request body with 'username' and 'password' fields.
+    Calls the login_user function from user_routes.py for authentication.
+
+    Returns:
+        JSON response containing user data on success, or an error message on failure.
+    """
     credentials = request.json
     username = credentials.get('username')
     password = credentials.get('password')
@@ -43,6 +56,15 @@ def login():
 
 @app.route('/api/submit_questionnaire', methods=['POST'])
 def submit_questionnaire_route():
+    """
+    Submit an adoption questionnaire.
+
+    Expects a JSON request body with 'username' and 'questionnaire' fields.
+    Calls submit_questionnaire from adoption_routes.py.
+
+    Returns:
+        JSON response containing the application ID and status, or an error message if missing data.
+    """
     data = request.json
     username = data.get('username')
     questionnaire = data.get('questionnaire')
@@ -55,7 +77,15 @@ def submit_questionnaire_route():
 
 @app.route('/api/check_status/<int:application_id>', methods=['GET'])
 def check_status(application_id):
-    
+    """
+    Check the status of an adoption application.
+
+    URL parameter:
+        application_id (int): The ID of the application to check.
+
+    Returns:
+        JSON response containing the application status, or an error message if not found.
+    """
     # Call check_application_status function from adoption_routes.py
     result = check_application_status(application_id)
     if 'error' in result:

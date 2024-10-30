@@ -6,6 +6,7 @@ from admin.helper import db_submission_statuses, db_error_logs, db_custom
 from user.user_routes import login_user
 from pet.adoption_routes import submit_questionnaire, check_application_status
 
+
 # admin routes
 @app.route('api/admin/logs', methods=['GET'])
 def get_error_logs():

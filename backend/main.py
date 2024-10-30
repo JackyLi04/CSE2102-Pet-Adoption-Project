@@ -3,6 +3,7 @@ main.py that contains all routes
 """
 
 from flask import Flask, jsonify, request
+from flasgger import Swagger
 
 #admin helper function imports
 from admin.helper import db_submission_statuses, db_error_logs, db_custom
@@ -10,19 +11,21 @@ from admin.helper import db_submission_statuses, db_error_logs, db_custom
 from user.user_routes import login_user
 from pet.adoption_routes import submit_questionnaire, check_application_status
 
+app = Flask(__name__)
+Swagger(app)
 
 # admin routes
-@app.route('api/admin/logs', methods=['GET'])
+@app.route('/api/admin/logs', methods=['GET'])
 def get_error_logs():
-    error_logs = db_error_logs
+    error_logs = db_error_logs()
     return jsonify(error_logs), 200
 
-@app.route('api/admin/statuses', methods=['GET'])
+@app.route('/api/admin/statuses', methods=['GET'])
 def get_submission_statuses():
     submission_statuses = db_submission_statuses()
     return jsonify(submission_statuses), 200
 
-@app.route('api/admin/db_query', methods=['POST'])
+@app.route('/api/admin/db_query', methods=['POST'])
 def post_db_query():
     query = request.json.get('query')
     if not query:
@@ -91,3 +94,7 @@ def check_status(application_id):
     if 'error' in result:
         return jsonify(result), 404
     return jsonify(result), 200
+
+if __name__ == "__main__":
+    app.run(debug=True)
+

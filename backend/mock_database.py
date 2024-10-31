@@ -1,3 +1,5 @@
+"""Mock data"""
+
 mock_database = {
     "error_logs": [
         {
@@ -5,7 +7,7 @@ mock_database = {
             "timestamp": "2024-10-30 12:35:00",
             "error_message": "Null pointer exception in Adopter module",
             "severity_level": "error",
-            "user_id": 101
+            "user_id": 102
         },
         {
             "error_id": 2,
@@ -13,6 +15,13 @@ mock_database = {
             "error_message": "Database connection timeout",
             "severity_level": "warning",
             "user_id": 102
+        },
+        {
+            "error_id": 3,
+            "timestamp": "2024-10-30 12:50:00",
+            "error_message": ":(",
+            "severity_level": "warning",
+            "user_id": 101
         }
     ],
     "application_statuses": [

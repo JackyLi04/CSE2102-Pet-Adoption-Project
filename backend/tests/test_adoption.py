@@ -1,6 +1,5 @@
 """Tests API calls of adopting pet routes"""
 
-import pytest
 from flask import json
 from backend.main import app
 from backend.mock_database import mock_database
@@ -49,9 +48,9 @@ def test_check_application_status():
     assert 'application_id' in data
     assert data['status'] == mock_database['applications'][0]['status']
 
-def test_check_application_status_not_found(client):
+def test_check_application_status_not_found():
     """Tests API call to check the status of a non-existent adoption application."""
-    response = client.get('/api/check_status/9999')
+    response = app.test_client().get('/api/check_status/9999')
     assert response.status_code == 404
 
     data = json.loads(response.data)

@@ -1,6 +1,5 @@
 """Tests API calls of user routes"""
 
-import pytest
 from flask import json
 from backend.main import app
 

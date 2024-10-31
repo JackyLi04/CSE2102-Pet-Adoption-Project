@@ -28,7 +28,6 @@ def db_read(table, args):
 
         if match:
             filtered.append(log)
-    
     print(filtered)
     return filtered, 200
 
@@ -41,7 +40,10 @@ def check_application_status(application_id):
     Returns:
         dict: A dictionary containing the application status, or an error message if not found.
     """
-    application = next((app for app in mock_database['applications'] if app['application_id'] == application_id), None)
+    application = next(
+    (app for app in mock_database['applications'] if app['application_id'] == application_id),
+    None
+)
     if application:
         return {'application_id': application_id, 'status': application['status']}
     return {'error': 'Application not found'}

@@ -2,8 +2,8 @@
 
 import pytest
 from flask import json
-from main import app
-from mock_database import mock_database
+from backend.main import app
+from backend.mock_database import mock_database
 
 def test_submit_questionnaire():
     """Tests API call for submitting an adoption questionnaire.
@@ -11,7 +11,6 @@ def test_submit_questionnaire():
     Asserts that status code returns with success when given proper format of query parameters.
     Asserts that a new entry is created in the applications table.
     """
-    
     query_data = {
         "username": "user1",
         "questionnaire": {"answers": ["Yes", "No", "Yes"]}
@@ -25,7 +24,13 @@ def test_submit_questionnaire():
     assert data['status'] == 'submitted'
 
     application_id = data['application_id']
-    application = next((app for app in mock_database['applications'] if app['application_id'] == application_id), None)
+    application = next(
+    (
+        app for app in mock_database['applications']
+        if app['application_id'] == application_id
+    ),
+    None
+)
     assert application is not None
     assert application['status'] == 'submitted'
     assert application['questionnaire'] == query_data['questionnaire']

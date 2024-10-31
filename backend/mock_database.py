@@ -1,3 +1,5 @@
+"""Mock data"""
+
 mock_database = {
     "error_logs": [
         {

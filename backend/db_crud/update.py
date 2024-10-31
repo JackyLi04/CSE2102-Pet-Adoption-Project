@@ -1,19 +1,27 @@
-from mock_database import mock_database
+"""UPDATE operation on database"""
+
+from db_crud.helper import find_entry_by_id
 
 def db_update(table, args):
-    primary_key  = next(iter(args))
-    entry = None
+    """Updates a entry in the database
 
-    for log in mock_database[table]:
-        if log.get(primary_key) == args.get(primary_key):
-            entry = log
-            break
-    
-    if entry:
-        for key, value in args.items():
-            if key != primary_key:
-                entry[key] = value
-        return {'message': f'success | updated entry from {table}'}, 200
-    else:
+    Args:
+        table (string): table in database to update entry
+        args (dict): dict of key pair values to update entry
+
+    Returns:
+        dict: contains message related status
+        int: status code
+    """
+
+    primary_key  = next(iter(args))
+    entry = find_entry_by_id(table, primary_key, args.get(primary_key))
+
+    if entry is None:
         return {'message': f'failure | could not update entry from {table}'}, 400
-        
+
+    for key, value in args.items():
+        if key != primary_key:
+            entry[key] = value
+
+    return {'message': f'success | updated entry from {table}'}, 200

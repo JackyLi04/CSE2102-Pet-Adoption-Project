@@ -22,11 +22,12 @@ def db_read(table, args):
         match = True
 
         for key, value in args.items():
-            if log.get(key) != value:
+            if log.get(key) != int(value):
                 match = False
                 break
 
         if match:
             filtered.append(log)
-
+    
+    print(filtered)
     return filtered, 200

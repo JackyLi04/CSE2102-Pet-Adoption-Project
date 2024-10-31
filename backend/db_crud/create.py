@@ -24,6 +24,5 @@ def db_create(table, args):
         new_entry[key] = value
 
     mock_database[table].append(new_entry)
-    print(mock_database)
     return {'message': f'success | new entry in {table}'}, 201
     

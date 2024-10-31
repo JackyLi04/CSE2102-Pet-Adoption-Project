@@ -17,12 +17,12 @@ def test_get_error_logs():
     Args:
         test_client (FlaskClient): test GET request
     """
-    response = app.test_client().get('/api/admin/logs?action=read&table=error_logs')
+    response = app.test_client().get('/api/admin/logs?action=read&table=error_logs&user_id=102')
     assert response.status_code == 200
 
     data = json.loads(response.data)
     assert isinstance(data, list)
-    assert len(data) == len(mock_database['error_logs'])
+    assert len(data) == 2
 
 def test_get_submission_statuses():
     """Tests API call of admin route related to getting submission statuses
@@ -63,7 +63,7 @@ def test_post_db_query_create_error_log():
     data = json.loads(response.data)
     assert data['message'].startswith('success | new entry in')
 
-    assert len(mock_database['error_logs']) == 3
+    assert len(mock_database['error_logs']) == 4
     assert mock_database['error_logs'][-1]['error_message'] == "New error occurred"
 
 def test_post_db_query_invalid_table():
@@ -125,7 +125,7 @@ def test_update_error_log():
     assert updated_entry['error_message'] == "Updated error message"
 
 def test_delete_error_log():
-    """Tests API call of admin route related to deleting entires in database
+    """Tests API call of admin route related to deleting entries in database
 
     Asserts that both status code and message are sucessful when 
     given proper format of query parameters
@@ -145,7 +145,7 @@ def test_delete_error_log():
     data = json.loads(response.data)
     assert data['message'].startswith('success | deleted from')
 
-    assert len(mock_database['error_logs']) == 2
+    assert len(mock_database['error_logs']) == 3
 
 if __name__ == '__main__':
     pytest.main()

@@ -1,6 +1,6 @@
 """Contains helper functions related to CRUD operations"""
 
-from mock_database import mock_database
+from backend.mock_database import mock_database
 
 def find_entry_by_id(table, primary_key, value):
     """Find an entry in the specified table by primary key value.

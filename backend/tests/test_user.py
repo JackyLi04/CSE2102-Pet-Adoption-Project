@@ -2,8 +2,7 @@
 
 import pytest
 from flask import json
-from main import app
-from mock_database import mock_database
+from backend.main import app
 
 def test_login_success():
     """Tests API call for logging in a user with valid credentials.

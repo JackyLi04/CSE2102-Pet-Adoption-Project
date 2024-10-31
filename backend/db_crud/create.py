@@ -1,6 +1,6 @@
 """CREATE operation on database"""
 
-from mock_database import mock_database
+from backend.mock_database import mock_database
 
 def db_create(table, args):
     """Creates a new entry in database

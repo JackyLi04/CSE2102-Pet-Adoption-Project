@@ -4,9 +4,9 @@ from flask import Flask, jsonify, request
 from flasgger import Swagger
 
 #import CRUD functions
-from db_crud.crud_main import crud_main
-from db_crud.create import db_create
-from db_crud.read import db_read, login_user, check_application_status
+from backend.db_crud.crud_main import crud_main
+from backend.db_crud.create import db_create
+from backend.db_crud.read import db_read, login_user, check_application_status
 
 app = Flask(__name__)
 Swagger(app)

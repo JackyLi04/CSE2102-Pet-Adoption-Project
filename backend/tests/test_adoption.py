@@ -2,8 +2,8 @@
 
 import pytest
 from flask import json
-from main import app
-from mock_database import mock_database
+from backend.main import app
+from backend.mock_database import mock_database
 
 def test_submit_questionnaire():
     """Tests API call for submitting an adoption questionnaire.

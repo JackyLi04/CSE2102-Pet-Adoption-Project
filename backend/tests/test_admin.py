@@ -2,7 +2,7 @@
 
 import pytest
 from flask import json
-from backed.main import app
+from backend.main import app
 from backend.mock_database import mock_database
 
 def test_get_error_logs():

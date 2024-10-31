@@ -24,6 +24,25 @@ def db_create(table, args):
         new_entry[key] = value
 
     mock_database[table].append(new_entry)
-    print(mock_database)
     return {'message': f'success | new entry in {table}'}, 201
+
+def save_mock_application(application_id, status, questionnaire):
+    """Save new application data in the mock database.
+
+    Args:
+        application_id (int): The ID for the new application.
+        status (str): The status of the application.
+        questionnaire (dict): The questionnaire data submitted by the user.
+
+    Returns:
+        None
+    """
+    new_application = {
+        "application_id": application_id,
+        "user_id": len(mock_database["applications"]) + 1,
+        "questionnaire": questionnaire,
+        "status": status,
+        "last_updated": "2024-10-30 10:00:00" 
+    }
+    mock_database['applications'].append(new_application)
     

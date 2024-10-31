@@ -10,7 +10,7 @@ Swagger(app)
 # admin routes
 @app.route('/api/admin/logs', methods=['GET'])
 def get_error_logs():
-    error_logs = db_error_logs()
+    error_logs = db_error_logs(request.args)
     return jsonify(error_logs), 200
 
 @app.route('/api/admin/statuses', methods=['GET'])

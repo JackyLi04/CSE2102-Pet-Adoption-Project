@@ -41,16 +41,11 @@ def del_form():
     db_result, status_code = crud_main(request.json)
     return jsonify(db_result), status_code
 
-@app.route('/api/admin/application_forms/<int:application_id>/status', methods=['GET', 'POST'])
+@app.route('/api/admin/application_forms/<int:application_id>/status', methods=['GET'])
 def get_form_status(application_id):
     '''get form status by id'''
     status, status_code = crud_main(request.args)
     return jsonify(status), status_code
-
-def post_form_status():
-    '''post the form status'''
-    db_result, status_code = crud_main(request.json)
-    return jsonify(db_result), status_code
 
 if __name__ == "__main__":
     app.run(debug=True)

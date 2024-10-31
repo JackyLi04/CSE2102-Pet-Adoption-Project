@@ -49,4 +49,3 @@ def schedule_visit():
 
 if __name__ == "__main__":
     app.run(debug=True)
-

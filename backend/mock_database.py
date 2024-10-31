@@ -1,0 +1,54 @@
+"""Mock data"""
+
+mock_database = {
+    "error_logs": [
+        {
+            "error_id": 1,
+            "timestamp": "2024-10-30 12:35:00",
+            "error_message": "Null pointer exception in Adopter module",
+            "severity_level": "error",
+            "user_id": 101
+        },
+        {
+            "error_id": 2,
+            "timestamp": "2024-10-30 12:45:00",
+            "error_message": "Database connection timeout",
+            "severity_level": "warning",
+            "user_id": 102
+        }
+    ],
+    "application_statuses": [
+        {
+            "application_id": 1,
+            "user_id": 201,
+            "status": "pending",
+            "last_updated": "2024-10-29 10:20:00",
+            "comments": "Initial review pending; questionnaire submitted."
+        },
+        {
+            "application_id": 2,
+            "user_id": 202,
+            "status": "approved",
+            "last_updated": "2024-10-29 15:45:00",
+            "comments": "Questionnaire approved; adopter qualifies."
+        }
+    ],
+    "pets": [
+        {
+            "pet_id": 301,
+            "name": "Buddy",
+            "species": "Dog",
+            "breed": "Golden Retriever",
+            "age": 3,
+            "status": "Available"
+        },
+        {
+            "pet_id": 302,
+            "name": "Whiskers",
+            "species": "Cat",
+            "breed": "Siamese",
+            "age": 2,
+            "status": "Adopted"
+        }
+    ]
+}

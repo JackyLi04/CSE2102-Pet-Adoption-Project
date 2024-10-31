@@ -57,5 +57,33 @@ mock_database = {
             "age": 2,
             "status": "Adopted"
         }
+    ],
+    "users": [
+        {
+            "username": "user1",
+            "password": "password123",
+            "data": "User 1 data"
+        },
+        {
+            "username": "user2",
+            "password": "password456",
+            "data": "User 2 data"
+        }
+    ],
+    "applications": [
+        {
+            "application_id": 1,
+            "user_id": 201,
+            "questionnaire": {"answers": ["Yes", "No", "Yes"]},
+            "status": "submitted",
+            "last_updated": "2024-10-29 12:00:00"
+        },
+        {
+            "application_id": 2,
+            "user_id": 202,
+            "questionnaire": {"answers": ["No", "Yes", "Yes"]},
+            "status": "approved",
+            "last_updated": "2024-10-30 09:00:00"
+        }
     ]
 }

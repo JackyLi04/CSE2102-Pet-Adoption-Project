@@ -31,3 +31,25 @@ def db_read(table, args):
     
     print(filtered)
     return filtered, 200
+
+def get_mock_user(username):
+    """Fetch user data from the mock database based on the username.
+
+    Args:
+        username (str): The username of the user to fetch.
+
+    Returns:
+        dict or None: The user data if found, otherwise None.
+    """
+    return next((user for user in mock_database['users'] if user['username'] == username), None)
+
+def get_mock_application(application_id):
+    """Fetch application status from the mock database based on the application ID.
+
+    Args:
+        application_id (int): The ID of the application to fetch.
+
+    Returns:
+        dict or None: The application data if found, otherwise None.
+    """
+    return next((app for app in mock_database['applications'] if app['application_id'] == application_id), None)

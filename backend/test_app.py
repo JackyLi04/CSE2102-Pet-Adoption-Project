@@ -89,5 +89,16 @@ def test_delete_error_log(client):
     # Verify the delete
     assert len(mock_database['error_logs']) == 2  # Check the number of error logs after deletion
 
+def test_get_application_forms():
+    '''Test the functionality of get_application_forms'''
+    response = client.get('/api/admin/application_forms?action=read&table=application_statuses')
+    assert response.status_code == 200
+    data = json.loads(response.data)
+    assert isinstance(data, list)  # Check if the response is a list
+    assert len(data) == len(mock_database['application_statuses'])  # Check if the response length matches mock data
+
+def test_get_form_id():
+    '''Test functionality of get_form_id'''
+    
 if __name__ == '__main__':
     pytest.main()

@@ -24,3 +24,4 @@ def schedule_visit_helper(pet_id, user_id, visit_time):
     }
     visits.append(new_visit)
     return new_visit
+

@@ -99,6 +99,10 @@ def test_get_application_forms():
 
 def test_get_form_id():
     '''Test functionality of get_form_id'''
-    
+    result = client.get('/api/admin/application_forms/<int:application id>?action=read&table=application_statuses')
+    assert result.status_code == 200
+    data = json.loads(result.data)
+    assert isinstance(data, int)
+    assert data == mock_database['application statuses']['application_id']
 if __name__ == '__main__':
     pytest.main()

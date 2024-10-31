@@ -32,24 +32,31 @@ def db_read(table, args):
     print(filtered)
     return filtered, 200
 
-def get_mock_user(username):
-    """Fetch user data from the mock database based on the username.
+def check_application_status(application_id):
+    """Check the status of an adoption application.
 
     Args:
-        username (str): The username of the user to fetch.
+        application_id (int): The ID of the application to check.
 
     Returns:
-        dict or None: The user data if found, otherwise None.
+        dict: A dictionary containing the application status, or an error message if not found.
     """
-    return next((user for user in mock_database['users'] if user['username'] == username), None)
+    application = next((app for app in mock_database['applications'] if app['application_id'] == application_id), None)
+    if application:
+        return {'application_id': application_id, 'status': application['status']}
+    return {'error': 'Application not found'}
 
-def get_mock_application(application_id):
-    """Fetch application status from the mock database based on the application ID.
+def login_user(username, password):
+    """Authenticate a user based on username and password.
 
     Args:
-        application_id (int): The ID of the application to fetch.
+        username (str): The username of the user.
+        password (str): The password of the user.
 
     Returns:
-        dict or None: The application data if found, otherwise None.
+        dict: A dictionary containing the authentication result. On success, includes user data.
     """
-    return next((app for app in mock_database['applications'] if app['application_id'] == application_id), None)
+    user = next((u for u in mock_database['users'] if u['username'] == username), None)
+    if user and user['password'] == password:
+        return {'status': 'success', 'user_data': user['data']}
+    return {'status': 'fail', 'message': 'Invalid credentials'}

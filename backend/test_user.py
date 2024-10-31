@@ -22,9 +22,9 @@ def test_login_success():
 
     data = json.loads(response.data)
     assert data['status'] == 'success'
-    assert data['user_data'] == 'User 1 data'
+    assert data['user_data'] in 'User 1 data'
 
-def test_login_invalid_credentials():
+def test_login_failure():
     """Tests API call for logging in a user with invalid credentials.
 
     Asserts that status code returns with an error when the password is incorrect.

@@ -98,7 +98,4 @@ def test_get_application_forms():
     assert len(data) == len(mock_database['application_statuses'])  # Check if the response length matches mock data
 
 if __name__ == '__main__':
-    #pytest.main()
-    mock_id =1
-    result = client.get('/api/admin/application_forms/{mock_id}/?action=read&table=application_statuses')
-    data = json.loads(result.data[mock_id-1]['application_id'])
+    pytest.main()

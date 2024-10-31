@@ -7,7 +7,7 @@ from admin.helper import db_submission_statuses, db_error_logs, db_custom
 # admin routes
 @app.route('api/admin/logs', methods=['GET'])
 def get_error_logs():
-    error_logs = db_error_logs
+    error_logs = db_error_logs()
     return jsonify(error_logs), 200
 
 @app.route('api/admin/statuses', methods=['GET'])

@@ -1,9 +1,8 @@
 """Tests API calls of admin routes"""
 
-import pytest
 from flask import json
-from main import app
-from mock_database import mock_database
+from backend.main import app
+from backend.mock_database import mock_database
 
 def test_get_error_logs():
     """Tests API call of admin rotue related to getting error logs
@@ -149,46 +148,43 @@ def test_delete_error_log():
 
 
 # ---ALEX ADMIN TEST--- #
-def test_get_application_forms(client):
+def test_get_application_forms():
     '''Test the functionality of get_application_forms'''
-    response = client.get('/api/admin/application_forms?action=read&table=application_statuses')
+    response = app.test_client().get('/api/admin/application_forms?action=read&table=application_statuses')
     assert response.status_code == 200
     data = json.loads(response.data)
     assert isinstance(data, list)  # Check if the response is a list
     assert len(data) == len(mock_database['application_statuses'])  # Check if the response length matches mock data
 
-def test_get_form_by_id(client):
+def test_get_form_by_id():
     '''Test functionality of getting id'''
     application_id = 1
-    response = client.get(f'/api/admin/application_forms/{application_id}?action=read&table=application_statuses')
+    response = app.test_client().get(f'/api/admin/application_forms/{application_id}?action=read&table=application_statuses')
     
     assert response.status_code == 200
     data = json.loads(response.data)
     assert data[0] == mock_database["application_statuses"][0]
 
-def test_del_form(client):
+def test_del_form():
     '''Test deleting the form from the database'''
     delete_data = {
             "action": "delete",
             "table": "application_statuses",
             "application_id": 1  # The primary key to delete
         }
-    response = client.post('/api/admin/db_query', json=delete_data)
+    response = app.test_client().post('/api/admin/db_query', json=delete_data)
     assert response.status_code == 200  # Check if the delete was successful
     data = json.loads(response.data)
     assert data['message'].startswith('success | deleted from')  # Check the success message
     assert len(mock_database['application_statuses']) == 1  # Check the number of error logs after deletion
 
 
-def test_get_form_status(client):
+def test_get_form_status():
     '''Test getting the status of a form'''
     application_id = 1
-    response = client.get(f'/api/admin/application_forms/{application_id}/status?action=read&table=application_statuses')
+    response = app.test_client().get(f'/api/admin/application_forms/{application_id}/status?action=read&table=application_statuses')
     assert response.status_code == 200
     data = json.loads(response.data)
     print(data)
     assert data[0]['status'] == mock_database["application_statuses"][0]['status']  # Expected entry
 
-    
-if __name__ == '__main__':
-    pytest.main()

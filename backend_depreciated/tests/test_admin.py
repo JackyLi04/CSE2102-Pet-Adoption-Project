@@ -1,9 +1,8 @@
 """Tests API calls of admin routes"""
 
-import pytest
 from flask import json
-from main import app
-from mock_database import mock_database
+from backend.main import app
+from backend.mock_database import mock_database
 
 def test_get_error_logs():
     """Tests API call of admin rotue related to getting error logs
@@ -17,12 +16,12 @@ def test_get_error_logs():
     Args:
         test_client (FlaskClient): test GET request
     """
-    response = app.test_client().get('/api/admin/logs?action=read&table=error_logs')
+    response = app.test_client().get('/api/admin/logs?action=read&table=error_logs&user_id=102')
     assert response.status_code == 200
 
     data = json.loads(response.data)
     assert isinstance(data, list)
-    assert len(data) == len(mock_database['error_logs'])
+    assert len(data) == 2
 
 def test_get_submission_statuses():
     """Tests API call of admin route related to getting submission statuses
@@ -63,7 +62,7 @@ def test_post_db_query_create_error_log():
     data = json.loads(response.data)
     assert data['message'].startswith('success | new entry in')
 
-    assert len(mock_database['error_logs']) == 3
+    assert len(mock_database['error_logs']) == 4
     assert mock_database['error_logs'][-1]['error_message'] == "New error occurred"
 
 def test_post_db_query_invalid_table():
@@ -125,7 +124,7 @@ def test_update_error_log():
     assert updated_entry['error_message'] == "Updated error message"
 
 def test_delete_error_log():
-    """Tests API call of admin route related to deleting entires in database
+    """Tests API call of admin route related to deleting entries in database
 
     Asserts that both status code and message are sucessful when 
     given proper format of query parameters
@@ -145,7 +144,47 @@ def test_delete_error_log():
     data = json.loads(response.data)
     assert data['message'].startswith('success | deleted from')
 
-    assert len(mock_database['error_logs']) == 2
+    assert len(mock_database['error_logs']) == 3
 
-if __name__ == '__main__':
-    pytest.main()
+
+# ---ALEX ADMIN TEST--- #
+def test_get_application_forms():
+    '''Test the functionality of get_application_forms'''
+    response = app.test_client().get('/api/admin/application_forms?action=read&table=application_statuses')
+    assert response.status_code == 200
+    data = json.loads(response.data)
+    assert isinstance(data, list)  # Check if the response is a list
+    assert len(data) == len(mock_database['application_statuses'])  # Check if the response length matches mock data
+
+def test_get_form_by_id():
+    '''Test functionality of getting id'''
+    application_id = 1
+    response = app.test_client().get(f'/api/admin/application_forms/{application_id}?action=read&table=application_statuses')
+    
+    assert response.status_code == 200
+    data = json.loads(response.data)
+    assert data[0] == mock_database["application_statuses"][0]
+
+def test_del_form():
+    '''Test deleting the form from the database'''
+    delete_data = {
+            "action": "delete",
+            "table": "application_statuses",
+            "application_id": 1  # The primary key to delete
+        }
+    response = app.test_client().post('/api/admin/db_query', json=delete_data)
+    assert response.status_code == 200  # Check if the delete was successful
+    data = json.loads(response.data)
+    assert data['message'].startswith('success | deleted from')  # Check the success message
+    assert len(mock_database['application_statuses']) == 1  # Check the number of error logs after deletion
+
+
+def test_get_form_status():
+    '''Test getting the status of a form'''
+    application_id = 1
+    response = app.test_client().get(f'/api/admin/application_forms/{application_id}/status?action=read&table=application_statuses')
+    assert response.status_code == 200
+    data = json.loads(response.data)
+    print(data)
+    assert data[0]['status'] == mock_database["application_statuses"][0]['status']  # Expected entry
+

@@ -1,9 +1,11 @@
-"""CREATE operation on database"""
+"""Create operation helper function"""
 
-from backend.mock_database import mock_database
+import sqlite3
+
+from db_crud.helper.helper import generate_unique_id
 
 def db_create(table, args):
-    """Creates a new entry in database
+    """Creates a new entry in the SQLite database
 
     Args:
         table (string): table in database to create new entry
@@ -13,17 +15,26 @@ def db_create(table, args):
         dict: contains message related status
         int: status code
     """
-    new_entry = {}
 
-    primary_key = next(iter(mock_database[table][0]))
-    last_entry = mock_database[table][-1]
+    conn = sqlite3.connect('app_database.db')
+    cursor = conn.cursor()
 
-    new_entry[primary_key] = last_entry[primary_key] + 1
+    primary_key = 'pet_id'
+    args[primary_key] = generate_unique_id(table)
 
-    for key, value in args.items():
-        new_entry[key] = value
+    columns = ', '.join(args.keys())
+    placeholders = ', '.join('?' * len(args))
+    sql = f"INSERT INTO {table} ({columns}) VALUES ({placeholders})"
 
-    mock_database[table].append(new_entry)
-    return {'message': f'success | new entry in {table}'}, 201
+    try:
+        cursor.execute(sql, tuple(args.values()))
+        conn.commit()
 
-    
+        return {'message': f'success | new entry in {table}'}, 201
+
+    except sqlite3.Error as e:
+        return {'message': f'error while attempting CREATE | {str(e)}'}, 500
+
+    finally:
+        cursor.close()
+        conn.close()

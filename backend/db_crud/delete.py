@@ -1,26 +1,40 @@
-"""DELETE operation on database"""
+"""Delete operation helper function"""
 
-from backend.db_crud.helper.helper import find_entry_by_id
+import sqlite3
+
+from db_crud.helper.helper import find_entry_by_id
 
 def db_delete(table, args):
-    """Deletes a entry in the database
+    """Deletes an entry in the SQLite database
 
     Args:
         table (string): table in database to delete entry
-        args (dict): dict of key pair values to delete entry
+        args (dict): dict of key-value pairs to delete entry
 
     Returns:
-        dict: contains message related status
+        dict: contains message related to status
         int: status code
     """
 
-    primary_key = next(iter(args))
-    entry = None
-
-    entry = find_entry_by_id(table, primary_key, args.get(primary_key))
+    entry, primary_key, id = find_entry_by_id(table, args)
 
     if entry is None:
         return {'message': f'failure | could not delete from {table}'}, 404
 
-    mock_database[table].remove(entry)
-    return {'message': f'success | deleted from {table}'}, 200
+    conn = sqlite3.connect('app_database.db')
+    cursor = conn.cursor()
+
+    sql = f"DELETE FROM {table} WHERE {primary_key} = ?"
+
+    try:
+        cursor.execute(sql, (id,))
+        conn.commit()
+
+        return {'message': f'success | deleted from {table}'}, 200
+
+    except sqlite3.Error as e:
+        return {'message': f'error while attempting DELETE | {str(e)}'}, 500
+
+    finally:
+        cursor.close()
+        conn.close()

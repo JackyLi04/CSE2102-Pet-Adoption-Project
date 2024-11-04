@@ -1,11 +1,16 @@
+"""init file for database"""
+
 import sqlite3
 
 def initialize_database():
+    """Creates database for app"""
+
     connection = sqlite3.connect('app_database.db')
     cursor = connection.cursor()
 
     cursor.execute("PRAGMA foreign_keys = ON")
 
+    #error log table
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS error_logs (
             error_id INTEGER PRIMARY KEY,
@@ -17,6 +22,7 @@ def initialize_database():
         )
     ''')
 
+    #application table
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS applications (
             application_id INTEGER PRIMARY KEY,
@@ -29,6 +35,7 @@ def initialize_database():
         )
     ''')
 
+    #pet table
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS pets (
             pet_id INTEGER PRIMARY KEY,
@@ -42,6 +49,7 @@ def initialize_database():
         )
     ''')
 
+    #user table
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS users (
             user_id INTEGER PRIMARY KEY,

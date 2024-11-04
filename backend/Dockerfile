@@ -4,13 +4,16 @@ WORKDIR /app
 
 #requirements download
 COPY requirements.txt .
-RUN pip3 install -r requirements.txt
+RUN pip install -r requirements.txt
 
 #entire backend directory
 COPY . .
 
+#expose port
+EXPOSE 5000
+
 #init databse
-RUN python -c "from db_init import initialize_database; initialize_database()"
+RUN python -c "from init_db import initialize_database; initialize_database()"
 
 #start Flask app
-CMD [ "python3", "app.py" ]
+CMD [ "python", "app.py" ]

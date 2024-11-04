@@ -1,32 +1,44 @@
-"""READ operation on database"""
+"""Read operation helper function"""
 
-from mock_database import mock_database
+import sqlite3
 
 def db_read(table, args):
-    """Reads data in the databse
+    """Reads data in the database
 
     Args:
-        table (string): table in database to read entries
-        args (dict): dict of key pair values to read entries, filters
+        table (str): table in database to read entries
+        args (dict): dict of key-value pairs to read entries (filters)
 
     Returns:
         dict: contains requested entries
         int: status code
     """
+
+    conn = sqlite3.connect('app_database.db')
+    cursor = conn.cursor()
+
     if not args:
-        return mock_database[table], 200
+        cursor.execute(f"SELECT * FROM {table}")
+        results = cursor.fetchall()
+        columns = [column[0] for column in cursor.description]
+        return [dict(zip(columns, row)) for row in results], 200
 
-    filtered = []
+    where_clause = " AND ".join([f"{key} = ?" for key in args.keys()])
+    sql = f"SELECT * FROM {table} WHERE {where_clause}"
 
-    for log in mock_database[table]:
-        match = True
+    try:
+        cursor.execute(sql, list(args.values()))
+        results = cursor.fetchall()
+        columns = [column[0] for column in cursor.description]
 
-        for key, value in args.items():
-            if log.get(key) != value:
-                match = False
-                break
+        filtered = [dict(zip(columns, row)) for row in results]
 
-        if match:
-            filtered.append(log)
+        return filtered, 200
 
-    return filtered, 200
+    except sqlite3.Error as e:
+        print(f"Database error: {e}")
+        return {'message': 'failure while attempting READ | database error'}, 500
+
+    finally:
+        cursor.close()
+        conn.close()

@@ -1,11 +1,11 @@
 """Caller function for CRUD operations"""
 
-from db_crud.create import db_create
-from db_crud.read import db_read
-from db_crud.update import db_update
-from db_crud.delete import db_delete
+from backend.db_crud.create import db_create
+from backend.db_crud.read import db_read
+from backend.db_crud.update import db_update
+from backend.db_crud.delete import db_delete
 
-from mock_database import mock_database
+from backend.mock_database import mock_database
 
 def crud_main(args):
     """Routes call upon this helper function

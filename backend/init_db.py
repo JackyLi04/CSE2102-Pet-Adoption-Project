@@ -1,7 +1,7 @@
 import sqlite3
 
 def initialize_database():
-    connection = sqlite3.connect('pet_adoption_app.db')
+    connection = sqlite3.connect('app_database.db')
     cursor = connection.cursor()
 
     cursor.execute("PRAGMA foreign_keys = ON")

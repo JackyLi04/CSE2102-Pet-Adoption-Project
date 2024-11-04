@@ -26,22 +26,4 @@ def db_create(table, args):
     mock_database[table].append(new_entry)
     return {'message': f'success | new entry in {table}'}, 201
 
-def submit_questionnaire(username, questionnaire):
-    """Submit an adoption questionnaire for a user.
-
-    Args:
-        username (str): The username of the user submitting the questionnaire.
-        questionnaire (dict): The questionnaire data submitted by the user.
-
-    Returns:
-        dict: A dictionary containing the application ID and submission status.
-    """
-    application_id = len(mock_database['applications']) + 1
-    mock_database['applications'].append({
-        'application_id': application_id,
-        'status': 'submitted',
-        'questionnaire': questionnaire,
-        'user': username
-    })
-    return {'application_id': application_id, 'status': 'submitted'}
     

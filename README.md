@@ -9,3 +9,8 @@ https://trello.com/invite/b/66eb006a9e7be0c5aaaa9ff3/ATTIf0cdedfe794baf1430b6dbb
 
 Figma Prototype:
 https://www.figma.com/design/iYGB1PSSHGvtkzjco4go5b/Pet-Adoption-Web-App?node-id=0-1&t=R3G9mlWJnUtipSQs-1 
+
+Docker Instructions:
+
+docker build -t app_backend backend
+docker run -d -p 5000:5000 app_backend

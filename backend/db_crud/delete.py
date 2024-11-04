@@ -16,7 +16,7 @@ def db_delete(table, args):
         int: status code
     """
 
-    entry, primary_key, id = find_entry_by_id(table, args)
+    entry, primary_key, key_value = find_entry_by_id(table, args)
 
     if entry is None:
         return {'message': f'failure | could not delete from {table}'}, 404
@@ -27,7 +27,7 @@ def db_delete(table, args):
     sql = f"DELETE FROM {table} WHERE {primary_key} = ?"
 
     try:
-        cursor.execute(sql, (id,))
+        cursor.execute(sql, (key_value,))
         conn.commit()
 
         return {'message': f'success | deleted from {table}'}, 200

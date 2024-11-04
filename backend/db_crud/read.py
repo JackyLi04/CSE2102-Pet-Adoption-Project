@@ -1,64 +1,44 @@
-"""READ operation on database"""
+"""Read operation helper function"""
 
-from backend.mock_database import mock_database
+import sqlite3
 
 def db_read(table, args):
-    """Reads data in the databse
+    """Reads data in the database
 
     Args:
-        table (string): table in database to read entries
-        args (dict): dict of key pair values to read entries, filters
+        table (str): table in database to read entries
+        args (dict): dict of key-value pairs to read entries (filters)
 
     Returns:
         dict: contains requested entries
         int: status code
     """
+
+    conn = sqlite3.connect('app_database.db')
+    cursor = conn.cursor()
+
     if not args:
-        return mock_database[table], 200
+        cursor.execute(f"SELECT * FROM {table}")
+        results = cursor.fetchall()
+        columns = [column[0] for column in cursor.description]
+        return [dict(zip(columns, row)) for row in results], 200
 
-    filtered = []
+    where_clause = " AND ".join([f"{key} = ?" for key in args.keys()])
+    sql = f"SELECT * FROM {table} WHERE {where_clause}"
 
-    for log in mock_database[table]:
-        match = True
+    try:
+        cursor.execute(sql, list(args.values()))
+        results = cursor.fetchall()
+        columns = [column[0] for column in cursor.description]
 
-        for key, value in args.items():
-            if log.get(key) != int(value):
-                match = False
-                break
+        filtered = [dict(zip(columns, row)) for row in results]
 
-        if match:
-            filtered.append(log)
-    print(filtered)
-    return filtered, 200
+        return filtered, 200
 
-def check_application_status(application_id):
-    """Check the status of an adoption application.
+    except sqlite3.Error as e:
+        print(f"Database error: {e}")
+        return {'message': 'failure while attempting READ | database error'}, 500
 
-    Args:
-        application_id (int): The ID of the application to check.
-
-    Returns:
-        dict: A dictionary containing the application status, or an error message if not found.
-    """
-    application = next(
-    (app for app in mock_database['applications'] if app['application_id'] == application_id),
-    None
-)
-    if application:
-        return {'application_id': application_id, 'status': application['status']}
-    return {'error': 'Application not found'}
-
-def login_user(username, password):
-    """Authenticate a user based on username and password.
-
-    Args:
-        username (str): The username of the user.
-        password (str): The password of the user.
-
-    Returns:
-        dict: A dictionary containing the authentication result. On success, includes user data.
-    """
-    user = next((u for u in mock_database['users'] if u['username'] == username), None)
-    if user and user['password'] == password:
-        return {'status': 'success', 'user_data': user['data']}
-    return {'status': 'fail', 'message': 'Invalid credentials'}
+    finally:
+        cursor.close()
+        conn.close()

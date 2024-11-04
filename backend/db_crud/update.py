@@ -1,43 +1,27 @@
-"""Update operation helper function"""
+"""UPDATE operation on database"""
 
-import sqlite3
-from db_crud.helper.helper import find_entry_by_id
+from db_crud.helper import find_entry_by_id
 
 def db_update(table, args):
-    """Updates an entry in the database
+    """Updates a entry in the database
 
     Args:
-        table (str): table in database to update entry
-        args (dict): dict of key-value pairs to update entry
+        table (string): table in database to update entry
+        args (dict): dict of key pair values to update entry
 
     Returns:
-        dict: contains message related to status
+        dict: contains message related status
         int: status code
     """
 
-    entry, primary_key, primary_key_value = find_entry_by_id(table, args)
+    primary_key  = next(iter(args))
+    entry = find_entry_by_id(table, primary_key, args.get(primary_key))
 
     if entry is None:
-        return {'message': f'failure | could not update entry in {table}'}, 404
+        return {'message': f'failure | could not update entry from {table}'}, 400
 
-    set_clause = ", ".join([f"{key} = ?" for key in args.keys() if key != primary_key])
-    sql = f"UPDATE {table} SET {set_clause} WHERE {primary_key} = ?"
+    for key, value in args.items():
+        if key != primary_key:
+            entry[key] = value
 
-    values = [value for key, value in args.items() if key != primary_key] + [primary_key_value]
-
-    try:
-        conn = sqlite3.connect('app_database.db')
-        cursor = conn.cursor()
-
-        cursor.execute(sql, values)
-        conn.commit()
-
-        return {'message': f'success | updated entry in {table}'}, 200
-
-    except sqlite3.Error as e:
-        print(f"Database error: {e}")
-        return {'message': 'failure while attempting UPDATE | database error'}, 500
-
-    finally:
-        cursor.close()
-        conn.close()
+    return {'message': f'success | updated entry from {table}'}, 200

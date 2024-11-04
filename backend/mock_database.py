@@ -7,7 +7,7 @@ mock_database = {
             "timestamp": "2024-10-30 12:35:00",
             "error_message": "Null pointer exception in Adopter module",
             "severity_level": "error",
-            "user_id": 102
+            "user_id": 101
         },
         {
             "error_id": 2,
@@ -15,13 +15,6 @@ mock_database = {
             "error_message": "Database connection timeout",
             "severity_level": "warning",
             "user_id": 102
-        },
-        {
-            "error_id": 3,
-            "timestamp": "2024-10-30 12:50:00",
-            "error_message": ":(",
-            "severity_level": "warning",
-            "user_id": 101
         }
     ],
     "application_statuses": [
@@ -56,34 +49,6 @@ mock_database = {
             "breed": "Siamese",
             "age": 2,
             "status": "Adopted"
-        }
-    ],
-    "users": [
-        {
-            "username": "user1",
-            "password": "password123",
-            "data": "User 1 data"
-        },
-        {
-            "username": "user2",
-            "password": "password456",
-            "data": "User 2 data"
-        }
-    ],
-    "applications": [
-        {
-            "application_id": 1,
-            "user_id": 201,
-            "questionnaire": {"answers": ["Yes", "No", "Yes"]},
-            "status": "submitted",
-            "last_updated": "2024-10-29 12:00:00"
-        },
-        {
-            "application_id": 2,
-            "user_id": 202,
-            "questionnaire": {"answers": ["No", "Yes", "Yes"]},
-            "status": "approved",
-            "last_updated": "2024-10-30 09:00:00"
         }
     ]
 }

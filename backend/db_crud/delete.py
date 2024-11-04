@@ -1,7 +1,6 @@
 """DELETE operation on database"""
 
 from backend.db_crud.helper.helper import find_entry_by_id
-from backend.mock_database import mock_database
 
 def db_delete(table, args):
     """Deletes a entry in the database

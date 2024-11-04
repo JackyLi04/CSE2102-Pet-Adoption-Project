@@ -43,6 +43,7 @@ mock_database = {
     "pets": [
         {
             "pet_id": 301,
+            "user_id": None,
             "name": "Buddy",
             "species": "Dog",
             "breed": "Golden Retriever",
@@ -51,6 +52,7 @@ mock_database = {
         },
         {
             "pet_id": 302,
+            "user_id": 3,
             "name": "Whiskers",
             "species": "Cat",
             "breed": "Siamese",
@@ -60,11 +62,13 @@ mock_database = {
     ],
     "users": [
         {
+            "user_id": 3,
             "username": "user1",
             "password": "password123",
             "data": "User 1 data"
         },
         {
+            "user_id": 1,
             "username": "user2",
             "password": "password456",
             "data": "User 2 data"

@@ -1,7 +1,5 @@
 """READ operation on database"""
 
-from backend.mock_database import mock_database
-
 def db_read(table, args):
     """Reads data in the databse
 

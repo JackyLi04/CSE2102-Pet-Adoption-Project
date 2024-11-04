@@ -5,12 +5,6 @@ from flasgger import Swagger
 
 #import CRUD functions
 from backend.db_crud.crud_main import crud_main
-from backend.db_crud.create import db_create
-from backend.db_crud.read import db_read, login_user, check_application_status
-
-#user helper function imports
-from backend_depreciated.helper_pets import filter_pets_helper, get_pet_details_helper
-from backend_depreciated.helper_visit import schedule_visit_helper
 
 app = Flask(__name__)
 Swagger(app)

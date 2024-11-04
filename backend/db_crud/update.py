@@ -1,6 +1,6 @@
 """UPDATE operation on database"""
 
-from db_crud.helper import find_entry_by_id
+from backend.db_crud.helper.helper import find_entry_by_id
 
 def db_update(table, args):
     """Updates a entry in the database

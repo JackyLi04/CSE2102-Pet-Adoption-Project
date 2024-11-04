@@ -5,7 +5,7 @@ from db_crud.read import db_read
 from db_crud.update import db_update
 from db_crud.delete import db_delete
 
-from db_crud.helper.helper import get_table_list
+from mock_database import mock_database
 
 def crud_main(args):
     """Routes call upon this helper function
@@ -17,38 +17,34 @@ def crud_main(args):
     args are present for CUD
 
     Args:
-        args (dict): key pair values containing parameters for operations
+        args (dict): key pair values containg parameters for operations
 
     Returns:
-        dict: a message related to the status (CUD) or the requested logs (R)
-        int: the status code of the request
+        dict: A message related to the status (CUD) or the requested logs (R).
+        int: The status code of the request.
     """
-
     args = dict(args)
-    print(args)
+
     action = args.pop('action', None)
     table = args.pop('table', None)
-    print(args)
 
     result = None
 
-    # Check if the table exists in the database
-    if table not in get_table_list():
+    if table not in mock_database:
         return {'message': 'table not found'}, 404
-
-    # Validate input for CUD operations
-    if action in ['create', 'update', 'delete'] and not args:
-        return {'message': 'no args provided for action'}, 400
+    if not args and action != 'read':
+        return {'message': 'no args'}, 400
 
     if action == 'create':
         result = db_create(table, args)
-    elif action == 'read':
+    if action == 'read':
         result = db_read(table, args)
-    elif action == 'update':
+    if action == 'update':
         result = db_update(table, args)
-    elif action == 'delete':
+    if action == 'delete':
         result = db_delete(table, args)
-    else:
+
+    if result is None:
         return {'message': 'action not found'}, 404
 
     return result

@@ -1,6 +1,8 @@
 """Tests API calls related to CRUD operaations on database"""
 
 import pytest
+import os
+
 from app import app
 
 def test_create_entry():

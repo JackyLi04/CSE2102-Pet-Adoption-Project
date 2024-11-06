@@ -51,6 +51,21 @@ def get_error_logs():
     error_logs, status_code = crud_main(request.args)
     return jsonify(error_logs), status_code
 
+@app.route('/api/admin/applications', methods=['GET'])
+def get_applications():
+    """Calls upon CRUD to read from database, requires
+    query parameters action and table for functionality
+
+    Other args specify filters on the table but are not requried
+
+    Returns:
+        dict: Applications requested
+        int: status code of the request
+    """
+    applications, status_code = crud_main(request.args)
+    return jsonify(applications), status_code
+
+
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", debug=True)

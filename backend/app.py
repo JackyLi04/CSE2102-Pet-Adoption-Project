@@ -65,7 +65,46 @@ def get_applications():
     applications, status_code = crud_main(request.args)
     return jsonify(applications), status_code
 
+@app.route('/api/admin/application_forms/<int:application_id>', methods=['GET', 'DELETE'])
+def get_form_id(application_id):
+    """Calls upon CRUD to read from database, requires
+    query parameters action and table for functionality
 
+    Uses id arg to pull the form
+
+    Returns:
+        dict: Application requested
+        int: status code of the request
+    """
+    id, status_code = crud_main(request.args)
+    return jsonify(id), status_code
+
+def del_form():
+    """Calls upon CRUD to delete from database, requires
+    query parameters action and table for functionality
+
+    Uses id of arg to delete the form
+
+    Returns:
+        dict: Application requested
+        int: status code of the request
+    """
+    db_result, status_code = crud_main(request.json)
+    return jsonify(db_result), status_code
+
+@app.route('/api/admin/application_forms/<int:application_id>/status', methods=['GET'])
+def get_form_status():
+    """Calls upon CRUD to get form status from database, requires
+    query parameters action and table for functionality
+
+    Uses id of form to get status
+
+    Returns:
+        dict: Application status requested
+        int: status code of the request
+    """
+    status, status_code = crud_main(request.args)
+    return jsonify(status), status_code
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", debug=True)

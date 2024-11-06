@@ -89,6 +89,12 @@ def test_delete_entry():
     client = app.test_client()
 
     response = client.post('/api/db_query', json={
+        'action': 'read',
+        'table': 'pets'
+    })
+    before_delete = len(response.json)
+
+    response = client.post('/api/db_query', json={
         'action': 'delete',
         'table': 'pets',
         'pet_id': 1
@@ -100,7 +106,9 @@ def test_delete_entry():
         'action': 'read',
         'table': 'pets'
     })
-    assert len(response.json) == 0
+    after_delete = len(response.json)
+
+    assert after_delete == before_delete - 1
 
 def test_default_status_in_application():
     """Tests an application status and confirm that it defaults to 'pending'"""

@@ -83,7 +83,7 @@ def generate_unique_id(table):
         result = cursor.fetchone()
 
         new_id = (result[0] + 1) if result[0] is not None else 1
-        return new_id
+        return primary_key, new_id
 
     except sqlite3.Error as e:
         print(f"Error fetching max ID from {table}: {str(e)}")

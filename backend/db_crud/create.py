@@ -19,8 +19,8 @@ def db_create(table, args):
     conn = sqlite3.connect('app_database.db')
     cursor = conn.cursor()
 
-    primary_key = 'pet_id'
-    args[primary_key] = generate_unique_id(table)
+    primary_key, new_id  = generate_unique_id(table)
+    args[primary_key] = new_id
 
     columns = ', '.join(args.keys())
     placeholders = ', '.join('?' * len(args))

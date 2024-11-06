@@ -1,8 +1,12 @@
 """Tests API calls of admin routes"""
 
 from flask import json
-from backend.main import app
-from backend.mock_database import mock_database
+from app import app
+import sqlite3
+
+#connect database
+connection = sqlite3.connect('app_database.db')
+cursor = connection.cursor()
 
 def test_get_error_logs():
     """Tests API call of admin rotue related to getting error logs

@@ -33,6 +33,20 @@ def post_db_query():
 
     return jsonify(db_result), status_code
 
+@app.route('/api/admin/logs', methods=['GET'])
+def get_error_logs():
+    """Calls upon CRUD to read from database, requires
+    query parameters action and table for functionality
+
+    Other args specify filters on the table but are not requried
+
+    Returns:
+        dict: Error logs requested
+        int: status code of the request
+    """
+    error_logs, status_code = crud_main(request.args)
+    return jsonify(error_logs), status_code
+
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", debug=True)

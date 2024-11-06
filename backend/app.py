@@ -92,7 +92,7 @@ def del_form():
     db_result, status_code = crud_main(request.json)
     return jsonify(db_result), status_code
 
-@app.route('/api/admin/application_forms/<int:application_id>/status', methods=['GET'])
+@app.route('/api/admin/application_forms/<int:application_id>/status', methods=['GET','PUT'])
 def get_form_status():
     """Calls upon CRUD to get form status from database, requires
     query parameters action and table for functionality
@@ -106,5 +106,17 @@ def get_form_status():
     status, status_code = crud_main(request.args)
     return jsonify(status), status_code
 
+def update_form_status():
+    """Calls upon CRUD to get form status from database, requires
+    query parameters action and table for functionality
+
+    Uses id of form to get status
+
+    Returns:
+        dict: Application status requested
+        int: status code of the request
+    """
+    status, status_code = crud_main(request.args)
+    return jsonify(status), status_code
 if __name__ == "__main__":
     app.run(host="0.0.0.0", debug=True)

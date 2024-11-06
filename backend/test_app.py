@@ -1,5 +1,5 @@
 """Tests API calls of admin routes"""
-
+import pytest
 from flask import json
 from app import app
 import sqlite3
@@ -192,3 +192,5 @@ def test_get_form_status():
     print(data)
     assert data[0]['status'] == mock_database["application_statuses"][0]['status']  # Expected entry
 
+if __name__ == '__main__':
+    pytest.main()

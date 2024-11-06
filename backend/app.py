@@ -118,5 +118,33 @@ def update_form_status():
     """
     status, status_code = crud_main(request.args)
     return jsonify(status), status_code
+
+@app.route('/api/admin/pets', methods=['POST','DELETE'])
+def add_pet():
+    """Calls upon CRUD to add to database, requires
+    query parameters action and table for functionality
+
+    Uses args to post a new pet to database
+
+    Returns:
+        dict: status of post
+        int: status code of the request
+    """
+    db_result, status_code = crud_main(request.json)
+    return jsonify(db_result), status_code
+
+def del_pet():
+    """Calls upon CRUD to delete from database, requires
+    query parameters action and table for functionality
+
+    Uses pet id to delete from table
+
+    Returns:
+        dict: a message related to delete
+        int: status code of the request
+    """
+    db_result, status_code = crud_main(request.json)
+    return jsonify(db_result), status_code
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", debug=True)

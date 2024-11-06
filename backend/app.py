@@ -51,7 +51,7 @@ def get_error_logs():
     error_logs, status_code = crud_main(request.args)
     return jsonify(error_logs), status_code
 
-@app.route('/api/admin/applications', methods=['GET'])
+@app.route('/api/admin/applications/read_form', methods=['GET'])
 def get_applications():
     """Calls upon CRUD to read from database, requires
     query parameters action and table for functionality
@@ -62,23 +62,10 @@ def get_applications():
         dict: Applications requested
         int: status code of the request
     """
-    applications, status_code = crud_main(request.args)
+    applications, status_code = db_read('applications',request.args)
     return jsonify(applications), status_code
 
-@app.route('/api/admin/application_forms/<int:application_id>', methods=['GET', 'DELETE'])
-def get_form_id(application_id):
-    """Calls upon CRUD to read from database, requires
-    query parameters action and table for functionality
-
-    Uses id arg to pull the form
-
-    Returns:
-        dict: Application requested
-        int: status code of the request
-    """
-    id, status_code = crud_main(request.args)
-    return jsonify(id), status_code
-
+@app.route('/api/admin/applications/delete_form', methods=['DELETE'])
 def del_form():
     """Calls upon CRUD to delete from database, requires
     query parameters action and table for functionality
@@ -89,23 +76,10 @@ def del_form():
         dict: Application requested
         int: status code of the request
     """
-    db_result, status_code = crud_main(request.json)
+    db_result, status_code = db_delete('applications',request.json)
     return jsonify(db_result), status_code
 
-@app.route('/api/admin/application_forms/<int:application_id>/status', methods=['GET','PUT'])
-def get_form_status():
-    """Calls upon CRUD to get form status from database, requires
-    query parameters action and table for functionality
-
-    Uses id of form to get status
-
-    Returns:
-        dict: Application status requested
-        int: status code of the request
-    """
-    status, status_code = crud_main(request.args)
-    return jsonify(status), status_code
-
+@app.route('/api/applications/create_form', methods=['POST'])
 def update_form_status():
     """Calls upon CRUD to get form status from database, requires
     query parameters action and table for functionality
@@ -116,10 +90,10 @@ def update_form_status():
         dict: Application status requested
         int: status code of the request
     """
-    status, status_code = crud_main(request.args)
+    status, status_code = db_create('applications',request.args)
     return jsonify(status), status_code
 
-@app.route('/api/admin/pets', methods=['POST','DELETE'])
+@app.route('/api/admin/pets/add_pet', methods=['POST'])
 def add_pet():
     """Calls upon CRUD to add to database, requires
     query parameters action and table for functionality
@@ -130,9 +104,10 @@ def add_pet():
         dict: status of post
         int: status code of the request
     """
-    db_result, status_code = crud_main(request.json)
+    db_result, status_code = db_create('pets',request.json)
     return jsonify(db_result), status_code
 
+@app.route('/api/admin/pets/delete_pet', methods=['DELETE'])
 def del_pet():
     """Calls upon CRUD to delete from database, requires
     query parameters action and table for functionality
@@ -143,7 +118,7 @@ def del_pet():
         dict: a message related to delete
         int: status code of the request
     """
-    db_result, status_code = crud_main(request.json)
+    db_result, status_code = db_delete('pets',request.json)
     return jsonify(db_result), status_code
 
 if __name__ == "__main__":

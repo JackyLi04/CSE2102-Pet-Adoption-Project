@@ -37,7 +37,7 @@ def post_db_query():
 
     return jsonify(db_result), status_code
 
-@app.route('/api/admin/logs', methods=['GET'])
+@app.route('/api/admin/read_logs', methods=['GET'])
 def get_error_logs():
     """Calls upon CRUD to read from database, requires
     query parameters action and table for functionality
@@ -93,7 +93,7 @@ def update_form_status():
     status, status_code = db_create('applications',request.args)
     return jsonify(status), status_code
 
-@app.route('/api/admin/pets/add_pet', methods=['POST'])
+@app.route('/api/admin/pets/create_pet', methods=['POST'])
 def add_pet():
     """Calls upon CRUD to add to database, requires
     query parameters action and table for functionality

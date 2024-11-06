@@ -4,6 +4,10 @@ from flask import Flask, jsonify, request
 from flasgger import Swagger
 
 from db_crud.crud_main import crud_main
+from db_crud.create import db_create
+from db_crud.delete import db_delete
+from db_crud.update import db_update
+from db_crud.read import db_read
 
 app = Flask(__name__)
 Swagger(app)

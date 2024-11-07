@@ -5,15 +5,9 @@ from flasgger import Swagger
 
 from db_crud.crud_main import crud_main
 from db_crud.create import db_create
-<<<<<<< HEAD
-from db_crud.delete import db_delete
-from db_crud.update import db_update
-from db_crud.read import db_read
-=======
 from db_crud.read import db_read
 from db_crud.update import db_update
 from db_crud.delete import db_delete
->>>>>>> feature-api
 
 app = Flask(__name__)
 Swagger(app)

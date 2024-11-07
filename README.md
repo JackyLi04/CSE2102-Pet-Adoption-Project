@@ -12,5 +12,5 @@ https://www.figma.com/design/iYGB1PSSHGvtkzjco4go5b/Pet-Adoption-Web-App?node-id
 
 Docker Instructions:
 
-docker build -t app_backend backend
-docker run -d -p 5000:5000 app_backend
+docker build -t Team11 backend <br/>
+docker run -d -p 5000:5000 Team11

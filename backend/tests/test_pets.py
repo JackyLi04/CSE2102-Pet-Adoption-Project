@@ -1,4 +1,4 @@
-import pytest
+'''Tests API calls related CRUD operations to the database'''
 
 from app import app
 

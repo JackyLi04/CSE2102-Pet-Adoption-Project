@@ -61,3 +61,4 @@ def initialize_database():
 
     connection.commit()
     connection.close()
+#initialize_database()

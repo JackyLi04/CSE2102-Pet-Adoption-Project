@@ -16,7 +16,8 @@ def test_login():
     'username': 'testuser',
     'password': 'testpassword',
     'data': 'Sample data'
-})
+    })
+
     login_data = {
         "username": "testuser",
         "password": "testpassword"
@@ -34,6 +35,12 @@ def test_login():
         assert response.json[0]['password'] == 'testpassword'
     else:
         assert 'error' in response.json
+
+    client.post('/api/db_query', json={
+        'action': 'delete',
+        'table': 'users',
+        'user_id': 1
+    })
 
 def test_submit_application():
     """
@@ -78,3 +85,9 @@ def test_check_application():
         assert first_entry['questionnaire'] == 'Sample questionnaire content'
     else:
         assert 'error' in response.json
+
+    client.post('/api/db_query', json={
+        'action': 'delete',
+        'table': 'applications',
+        'user_id': 1
+    })

@@ -6,26 +6,17 @@ from app import app
 
 client = app.test_client()
 
-client.post('/api/db_query', json={
+def test_login():
+    """
+    Test the login route to ensure it returns the expected result.
+    """
+    client.post('/api/db_query', json={
     'action': 'create',
     'table': 'users',
     'username': 'testuser',
     'password': 'testpassword',
     'data': 'Sample data'
 })
-
-client.post('/api/db_query', json={
-    'action': 'create',
-    'table': 'applications',
-    'user_id': 1,
-    'questionnaire': 'Sample questionnaire content',
-    'comments': 'Initial comment'
-})
-
-def test_login():
-    """
-    Test the login route to ensure it returns the expected result.
-    """
     login_data = {
         "username": "testuser",
         "password": "testpassword"
@@ -64,6 +55,14 @@ def test_check_application():
     """
     Test retrieving an application by its ID and validate the response structure and status.
     """
+    client.post('/api/db_query', json={
+    'action': 'create',
+    'table': 'applications',
+    'user_id': 1,
+    'questionnaire': 'Sample questionnaire content',
+    'comments': 'Initial comment'
+    })
+
     application_id = 1
     response = client.get(f'/api/read_application/{application_id}')
     assert response.status_code in [200, 404]

@@ -12,5 +12,7 @@ https://www.figma.com/design/iYGB1PSSHGvtkzjco4go5b/Pet-Adoption-Web-App?node-id
 
 Docker Instructions:
 
-docker build -t Team11 backend <br/>
-docker run -d -p 5000:5000 Team11
+docker build -t team11 backend <br/>
+docker run -d -p 5000:5000 team11 <br/>
+testing involves using test structure from test_init_db (from creating -> deleting) and using postman to GET/POST <br/>
+relies on a .db file created upon docker build, current one in repo is ignored by docker via .dockerignore

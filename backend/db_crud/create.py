@@ -32,8 +32,8 @@ def db_create(table, args):
 
         return {'message': f'success | new entry in {table}'}, 201
 
-    except sqlite3.Error as e:
-        return {'message': f'error while attempting CREATE | {str(e)}'}, 500
+    except sqlite3.Error:
+        return {'message': f'error while attempting CREATE | {str(sqlite3.Error)}'}, 500
 
     finally:
         cursor.close()

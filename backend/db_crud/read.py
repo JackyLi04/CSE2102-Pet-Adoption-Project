@@ -35,8 +35,8 @@ def db_read(table, args):
 
         return filtered, 200
 
-    except sqlite3.Error as e:
-        print(f"Database error: {e}")
+    except sqlite3.Error:
+        print(f"Database error: {sqlite3.Error}")
         return {'message': 'failure while attempting READ | database error'}, 500
 
     finally:

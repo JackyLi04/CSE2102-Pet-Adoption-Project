@@ -32,8 +32,8 @@ def db_delete(table, args):
 
         return {'message': f'success | deleted from {table}'}, 200
 
-    except sqlite3.Error as e:
-        return {'message': f'error while attempting DELETE | {str(e)}'}, 500
+    except sqlite3.Error:
+        return {'message': f'error while attempting DELETE | {str(sqlite3.Error)}'}, 500
 
     finally:
         cursor.close()

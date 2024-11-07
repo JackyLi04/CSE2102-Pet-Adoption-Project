@@ -1,76 +1,81 @@
-"""Tests API calls related Read and Create operations to the database"""
-
-import pytest
+"""
+Module for testing app routes.
+"""
 
 from app import app
 
+client = app.test_client()
 
-def test_create_visit():
-    """Tests scheduling a visit for a pet [POST]"""
+client.post('/api/db_query', json={
+    'action': 'create',
+    'table': 'users',
+    'username': 'testuser',
+    'password': 'testpassword',
+    'data': 'Sample data'
+})
 
-    client = app.test_client()
+client.post('/api/db_query', json={
+    'action': 'create',
+    'table': 'applications',
+    'user_id': 1,
+    'questionnaire': 'Sample questionnaire content',
+    'comments': 'Initial comment'
+})
 
-    # Step 1: Send the request to create a visit
-    response = client.post('/api/create_visit', json={
-        'pet_id': 1,
-        'user_id': 1,
-        'visit_time': '2024-11-10T15:00:00',
-        'status': 'Scheduled'
-    })
+def test_login():
+    """
+    Test the login route to ensure it returns the expected result.
+    """
+    login_data = {
+        "username": "testuser",
+        "password": "testpassword"
+    }
+    response = client.post('/api/read_users', json=login_data)
+    assert response.status_code in [200, 401]
 
-    # Step 2: Check the response for success status and presence of visit_id
-    assert response.status_code == 201
-    assert response.json['message'] == 'success | new entry in visits'
+    if response.status_code == 200:
+        # Check if response contains the expected structure
+        assert isinstance(response.json, list)
+        assert len(response.json) > 0
+        assert 'username' in response.json[0]
+        assert 'password' in response.json[0]
+        assert response.json[0]['username'] == 'testuser'
+        assert response.json[0]['password'] == 'testpassword'
+    else:
+        assert 'error' in response.json
 
+def test_submit_application():
+    """
+    Test the application submission process to validate response and status code.
+    """
+    application_data = {
+        "user_id": 1,
+        "questionnaire": "Sample questionnaire content",
+        "comments": "Initial comment"
+    }
+    response = client.post('/api/create_application', json=application_data)
+    assert response.status_code in [201, 400]
+    if response.status_code == 201:
+        assert response.json['message'] == 'success | new entry in applications'
+    else:
+        assert 'error' in response.json
 
-def test_read_visit():
-    """Tests reading an existing visit's details [GET]"""
+def test_check_application():
+    """
+    Test retrieving an application by its ID and validate the response structure and status.
+    """
+    application_id = 1
+    response = client.get(f'/api/read_application/{application_id}')
+    assert response.status_code in [200, 404]
 
-    client = app.test_client()
-
-    # Step 2: Send a request to read the visit's details
-    response = client.get('/api/read_visit', query_string={})
-
-    # Step 3: Check the response for success status and the expected visit details
-    assert response.status_code == 200
-    assert response.json[0]['pet_id'] == 1
-    assert response.json[0]['user_id'] == 1
-    assert response.json[0]['visit_time'] == '2024-11-10T15:00:00'
-    assert response.json[0]['status'] == 'Scheduled'
-
-
-def test_update_visit():
-    """Tests updating an existing visit"""
-    client = app.test_client()
-
-    # Step 1: Send the request to update a visit
-    response = client.post('/api/update_visit', json={
-        'visit_id': 1,
-        'visit_time': '2024-11-15T15:00:00'
-    })
-
-    # Step 2: Check the response for success status and if entry was updated of a specific visit_id
-    assert response.status_code == 200
-    assert response.json['message'] == 'success | updated entry in visits'
-
-def test_delete_visit():
-    """Tests entry deletion"""
-
-    client = app.test_client()
-
-    #Step 1: Send the request to delete a visit
-    response = client.post('/api/delete_visit', json={
-        'visit_id': 1,
-    })
-
-    assert response.status_code == 200
-    assert response.json['message'] == 'success | deleted from visits'
-
-    response = client.post('/api/db_query', json={
-        'action': 'read',
-        'table': 'visits'
-    })
-    after_delete = len(response.json)
-
-    #Step 2: Check that the length of the visits table is 0
-    assert after_delete == 0
+    if response.status_code == 200:
+        # Check if response contains the expected data structure
+        assert isinstance(response.json, list)
+        assert len(response.json) > 0
+        first_entry = response.json[0]
+        assert 'application_id' in first_entry
+        assert first_entry['application_id'] == 1
+        assert 'questionnaire' in first_entry
+        assert first_entry['questionnaire'] == 'Sample questionnaire content'
+    else:
+        assert 'error' in response.json

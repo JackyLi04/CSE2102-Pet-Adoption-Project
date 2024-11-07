@@ -1,6 +1,4 @@
-"""Tests API calls related Read and Create operations to the database"""
-
-import pytest
+"""Tests API calls related CRUD operations to the database"""
 
 from app import app
 

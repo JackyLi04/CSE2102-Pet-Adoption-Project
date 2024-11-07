@@ -66,7 +66,9 @@ def test_update_applications():
     client = app.test_client()
 
     #UPDATE THE ENTRY
-    response = client.post('/api/admin/applications/update_form', query_string={
+    response = client.post('/api/admin/applications/update_form', json={
+        'action':'update',
+        'table':'applications',
         'application_id': 1,
         'status': 'approved'
     })
@@ -77,6 +79,10 @@ def test_update_applications():
     response = client.get('/api/admin/applications/read_form', query_string={})
     assert response.json[0]['status'] == 'approved'
 
+def test_del_application():
 
+    client = app.test_client()
+
+    response = client.post('/api/admin/applications/delete_form', )
 if __name__ == '__main__':
     pytest.main()

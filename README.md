@@ -14,5 +14,39 @@ Docker Instructions:
 
 docker build -t team11 backend <br/>
 docker run -d -p 5000:5000 team11 <br/>
-testing involves using test structure from test_init_db (from creating -> deleting) and using postman to GET/POST <br/>
-relies on a .db file created upon docker build, current one in repo is ignored by docker via .dockerignore
+relies on a .db file created upon docker build, current one in repo is ignored by docker via .dockerignore <br/><br/>
+
+For testing perform POST the following bodies on localhost:5000/api/db_query
+{
+    "action": "create",
+    "table": "pets",
+    "user_id": "None",
+    "name": "Buddy",
+    "species": "golden retriever",
+    "breed": "placeholder",
+    "age": 19,
+    "status": "open"
+}<br/>
+{
+    "action": "read",
+    "table": "pets"
+}<br/>
+{
+    "action": "update",
+    "table": "pets",
+    "pet_id": 1,
+    "name": "Fluffy"
+}<br/>
+{
+    "action": "read",
+    "table": "pets"
+}<br/>
+{
+    "action": "delete",
+    "table": "pets",
+    "pet_id": 1
+}<br/>
+{
+    "action": "read",
+    "table": "pets"
+}<br/>

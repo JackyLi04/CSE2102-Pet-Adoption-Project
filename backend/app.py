@@ -90,7 +90,7 @@ def update_form():
         dict: Application status requested
         int: status code of the request
     """
-    status, status_code = crud_main(request.json)
+    status, status_code = db_update('applications',request.json)
     return jsonify(status), status_code
 
 @app.route('/api/admin/pets/create_pet', methods=['POST'])
@@ -120,6 +120,20 @@ def del_pet():
     """
     db_result, status_code = db_delete('pets',request.json)
     return jsonify(db_result), status_code
+
+@app.route('/api/admin/pets/update_pet', methods=['POST'])
+def update_pet():
+    """Calls upon CRUD to get form status from database, requires
+    query parameters action and table for functionality
+
+    Uses id of form to get status
+
+    Returns:
+        dict: Application status requested
+        int: status code of the request
+    """
+    status, status_code = db_update('pets',request.json)
+    return jsonify(status), status_code
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", debug=True)

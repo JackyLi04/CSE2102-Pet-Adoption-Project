@@ -14,9 +14,9 @@ def initialize_database():
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS error_logs (
             error_id INTEGER PRIMARY KEY,
-            timestamp TEXT NOT NULL,
-            error_message TEXT NOT NULL,
-            severity_level TEXT NOT NULL,
+            timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            error_message TEXT,
+            severity_level TEXT DEFAULT 'low',
             user_id INTEGER,
             FOREIGN KEY (user_id) REFERENCES users(user_id)
         )
@@ -28,8 +28,8 @@ def initialize_database():
             application_id INTEGER PRIMARY KEY,
             user_id INTEGER NOT NULL,
             questionnaire TEXT,
-            status TEXT NOT NULL,
-            last_updated TEXT NOT NULL,
+            status TEXT DEFAULT 'pending',
+            last_updated TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
             comments TEXT,
             FOREIGN KEY (user_id) REFERENCES users(user_id)
         )
@@ -51,9 +51,9 @@ def initialize_database():
 
     #user table
     cursor.execute('''
-        CREATE TABLE IF NOT EXISTS users (
+    CREATE TABLE IF NOT EXISTS users (
             user_id INTEGER PRIMARY KEY,
-            username TEXT NOT NULL,
+            username TEXT NOT NULL UNIQUE,
             password TEXT NOT NULL,
             data TEXT
         )

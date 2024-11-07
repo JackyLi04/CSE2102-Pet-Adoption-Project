@@ -49,7 +49,6 @@ def test_get_applications():
     client.post('/api/db_query', json={
         'action': 'create',
         'table': 'applications',
-        'application_id': 1,
         'user_id': 999,
         'questionnaire': 'q1:aq2:a',
         'status': 'pending',
@@ -63,7 +62,20 @@ def test_get_applications():
     assert response.json[0]['application_id'] == 1
 
 def test_update_applications():
-    
+
+    client = app.test_client()
+
+    #UPDATE THE ENTRY
+    response = client.post('/api/admin/applications/update_form', query_string={
+        'application_id': 1,
+        'status': 'approved'
+    })
+    assert response.status_code == 200
+    assert response.json['message'] == 'success | updated entry in applications'
+
+    #CHECK THE ENTRY YOU UPDATED
+    response = client.get('/api/admin/applications/read_form', query_string={})
+    assert response.json[0]['status'] == 'approved'
 
 
 if __name__ == '__main__':

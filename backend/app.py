@@ -79,7 +79,7 @@ def del_form():
     db_result, status_code = db_delete('applications',request.json)
     return jsonify(db_result), status_code
 
-@app.route('/api/applications/create_form', methods=['POST'])
+@app.route('/api/applications/update_form', methods=['POST'])
 def update_form_status():
     """Calls upon CRUD to get form status from database, requires
     query parameters action and table for functionality
@@ -90,7 +90,7 @@ def update_form_status():
         dict: Application status requested
         int: status code of the request
     """
-    status, status_code = db_create('applications',request.args)
+    status, status_code = db_update('applications',request.json)
     return jsonify(status), status_code
 
 @app.route('/api/admin/pets/create_pet', methods=['POST'])

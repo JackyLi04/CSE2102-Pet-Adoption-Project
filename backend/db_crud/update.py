@@ -16,7 +16,6 @@ def db_update(table, args):
     """
 
     entry, primary_key, primary_key_value = find_entry_by_id(table, args)
-
     if entry is None:
         return {'message': f'failure | could not update entry in {table}'}, 404
 

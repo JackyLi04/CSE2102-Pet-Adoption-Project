@@ -44,8 +44,8 @@ def find_entry_by_id(table, args):
             columns = [column[0] for column in cursor.description]
             return dict(zip(columns, result)), primary_key, value
 
-    except sqlite3.Error as e:
-        print(f"Database error: {e}")
+    except sqlite3.Error:
+        print(f"Database error: {sqlite3.Error}")
         raise
     finally:
         cursor.close()
@@ -83,10 +83,10 @@ def generate_unique_id(table):
         result = cursor.fetchone()
 
         new_id = (result[0] + 1) if result[0] is not None else 1
-        return new_id
+        return primary_key, new_id
 
-    except sqlite3.Error as e:
-        print(f"Error fetching max ID from {table}: {str(e)}")
+    except sqlite3.Error:
+        print(f"Error fetching max ID from {table}: {str(sqlite3.Error)}")
         raise
 
     finally:

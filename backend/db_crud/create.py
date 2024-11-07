@@ -19,8 +19,8 @@ def db_create(table, args):
     conn = sqlite3.connect('app_database.db')
     cursor = conn.cursor()
 
-    primary_key = 'pet_id'
-    args[primary_key] = generate_unique_id(table)
+    primary_key, new_id  = generate_unique_id(table)
+    args[primary_key] = new_id
 
     columns = ', '.join(args.keys())
     placeholders = ', '.join('?' * len(args))
@@ -32,8 +32,8 @@ def db_create(table, args):
 
         return {'message': f'success | new entry in {table}'}, 201
 
-    except sqlite3.Error as e:
-        return {'message': f'error while attempting CREATE | {str(e)}'}, 500
+    except sqlite3.Error:
+        return {'message': f'error while attempting CREATE | {str(sqlite3.Error)}'}, 500
 
     finally:
         cursor.close()

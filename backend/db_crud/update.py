@@ -16,9 +16,8 @@ def db_update(table, args):
     """
 
     entry, primary_key, primary_key_value = find_entry_by_id(table, args)
-
     if entry is None:
-        return {'message': f'failure | could not update entry in {table}'}, 404
+        return {'message': f'failure | could not update entry in {table}'}, 402
 
     set_clause = ", ".join([f"{key} = ?" for key in args.keys() if key != primary_key])
     sql = f"UPDATE {table} SET {set_clause} WHERE {primary_key} = ?"
@@ -34,8 +33,8 @@ def db_update(table, args):
 
         return {'message': f'success | updated entry in {table}'}, 200
 
-    except sqlite3.Error as e:
-        print(f"Database error: {e}")
+    except sqlite3.Error:
+        print(f"Database error: {sqlite3.Error}")
         return {'message': 'failure while attempting UPDATE | database error'}, 500
 
     finally:

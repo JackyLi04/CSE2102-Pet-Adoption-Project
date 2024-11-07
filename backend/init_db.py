@@ -59,5 +59,18 @@ def initialize_database():
         )
     ''')
 
+     #Schedule visits table
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS visits (
+            visit_id INTEGER PRIMARY KEY,
+            visit_time TEXT NOT NULL,
+            user_id INTEGER NOT NULL,
+            pet_id INTEGER NOT NULL,
+            status TEXT NOT NULL,
+            FOREIGN KEY (user_id) REFERENCES users(user_id)
+            FOREIGN KEY (pet_id) REFERENCES pets(pet_id)
+        )
+    ''')
+
     connection.commit()
     connection.close()

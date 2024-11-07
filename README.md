@@ -16,7 +16,7 @@ docker build -t team11 backend <br/>
 docker run -d -p 5000:5000 team11 <br/>
 relies on a .db file created upon docker build, current one in repo is ignored by docker via .dockerignore <br/><br/>
 
-For testing perform POST the following bodies on localhost:5000/api/db_query
+For testing perform POST the following bodies on localhost:5000/api/db_query (using POSTMAN) <br/>
 {
     "action": "create",
     "table": "pets",

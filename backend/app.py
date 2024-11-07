@@ -35,75 +35,50 @@ def post_db_query():
 
     return jsonify(db_result), status_code
 
-@app.route('/api/login', methods=['POST'])
+@app.route('/api/read_users', methods=['POST'])
 def login():
     """
     Handle user login by verifying credentials.
 
-    Expects a JSON request body with 'username' and 'password' fields.
-    Calls the login_user function from user_routes.py for authentication.
-
+    Expects:
+        A JSON request body with 'username' and 'password' fields.
+    
     Returns:
-        JSON response containing user data on success, or an error message on failure.
+        JSON response containing user data on success,
+        or an error message with the appropriate status code on failure.
     """
-    data = request.get_json()
-    username = data.get('username')
-    password = data.get('password')
+    db_result, status_code = db_read('users', request.get_json())
+    return jsonify(db_result), status_code
 
-    if not username or not password:
-            return jsonify({'error': 'Username and password required'}), 400
-
-    user, status_code = db_read('users', {'username': username, 'password': password})
-
-    if status_code == 200 and user:
-        return jsonify({'message': 'Login successful', 'user': user[0]}), 200
-    else:
-        return jsonify({'error': 'Invalid credentials'}), 401
-
-@app.route('/api/submit_questionnaire', methods=['POST'])
-def submit_questionnaire():
+@app.route('/api/create_application', methods=['POST'])
+def submit_application():
     """
-    Submit an adoption questionnaire.
+    Submit a new application.
 
-    Expects a JSON request body with 'username' and 'questionnaire' fields.
-    Calls submit_questionnaire from adoption_routes.py.
-
+    Expects:
+        A JSON request body containing 'user_id', 'questionnaire', and 'comments'.
+    
     Returns:
-        JSON response containing the application ID and status, or an error message if missing data.
+        JSON response with confirmation of the application submission
+        or an error message with the status code.
     """
-    data = request.get_json()
+    db_result, status_code = db_create('applications', request.get_json())
+    return jsonify(db_result), status_code
 
-    if not data or 'user_id' not in data or 'answers' not in data:
-        return jsonify({'error': 'User ID and answers are required'}), 400
-
-    try:
-        success, status_code = db_create('questionnaires', data)
-
-        if status_code == 201 and success:
-            return jsonify({'message': 'Questionnaire submitted successfully'}), 201
-        else:
-            return jsonify({'error': 'Failed to submit questionnaire'}), status_code
-    except Exception as e:
-        print(f"Error in submit_questionnaire: {e}") 
-        return jsonify({'error': 'Internal server error'}), 500
-
-@app.route('/api/check_status/<int:application_id>', methods=['GET'])
-def check_status(application_id):
+@app.route('/api/read_application/<int:application_id>', methods=['GET'])
+def check_application(application_id):
     """
-    Check the status of an adoption application.
+    Retrieve details of a specific application by its ID.
 
-    URL parameter:
-        application_id (int): The ID of the application to check.
-
+    Args:
+        application_id (int): The ID of the application to retrieve.
+    
     Returns:
-        JSON response containing the application status, or an error message if not found.
+        JSON response with application details if found,
+        or an error message with the appropriate status code if not found.
     """
-    application, status_code = db_read('applications', {'id': application_id})
-
-    if status_code == 200 and application:
-        return jsonify({'application_id': application_id, 'status': application[0]['status']}), 200
-    else:
-        return jsonify({'error': 'Application not found'}), 404
+    db_result, status_code = db_read('applications', {'application_id': application_id})
+    return jsonify(db_result), status_code
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", debug=True)

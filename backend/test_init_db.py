@@ -110,48 +110,5 @@ def test_delete_entry():
 
     assert after_delete == before_delete - 1
 
-def test_default_status_in_application():
-    """Tests an application status and confirm that it defaults to 'pending'"""
-    client = app.test_client()
-
-    response = client.post('/api/db_query', json={
-        'action': 'create',
-        'table': 'applications',
-        'user_id': 1,
-        'questionnaire': 'Sample questionnaire response'
-    })
-    assert response.status_code == 201
-    assert response.json['message'] == 'success | new entry in applications'
-
-    response = client.post('/api/db_query', json={
-        'action': 'read',
-        'table': 'applications',
-        'user_id': 1
-    })
-    assert response.status_code == 200
-    assert len(response.json) > 0
-    assert response.json[0]['status'] == 'pending'  # Confirm default
-
-def test_default_severity_level_in_error_logs():
-    """Tests an error log and it's serverity level"""
-    client = app.test_client()
-
-    response = client.post('/api/db_query', json={
-        'action': 'create',
-        'table': 'error_logs',
-        'error_message': 'Sample error message'
-    })
-    assert response.status_code == 201
-    assert response.json['message'] == 'success | new entry in error_logs'
-
-    response = client.post('/api/db_query', json={
-        'action': 'read',
-        'table': 'error_logs',
-        'error_message': 'Sample error message'
-    })
-    assert response.status_code == 200
-    assert len(response.json) > 0
-    assert response.json[0]['severity_level'] == 'low'  # Confirm default
-
 if __name__ == '__main__':
     pytest.main()

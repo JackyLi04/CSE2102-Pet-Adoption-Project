@@ -34,8 +34,8 @@ def db_update(table, args):
 
         return {'message': f'success | updated entry in {table}'}, 200
 
-    except sqlite3.Error as e:
-        print(f"Database error: {e}")
+    except sqlite3.Error:
+        print(f"Database error: {sqlite3.Error}")
         return {'message': 'failure while attempting UPDATE | database error'}, 500
 
     finally:

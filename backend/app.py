@@ -16,7 +16,7 @@ Swagger(app)
 def post_db_query():
     """
     Calls upon crud_main to perform CRUD operations on the database.
-    
+
     ---
     tags:
       - Database
@@ -51,7 +51,7 @@ def post_db_query():
 def login():
     """
     Handle user login by verifying credentials.
-    
+
     ---
     tags:
       - Users
@@ -79,7 +79,7 @@ def login():
 def submit_application():
     """
     Submit a new application.
-    
+
     ---
     tags:
       - Applications
@@ -112,7 +112,7 @@ def submit_application():
 def check_application(application_id):
     """
     Retrieve details of a specific application by its ID.
-    
+
     ---
     tags:
       - Applications
@@ -135,7 +135,7 @@ def check_application(application_id):
 def get_error_logs():
     """
     Retrieve error logs from the database.
-    
+
     ---
     tags:
       - Admin
@@ -163,7 +163,7 @@ def get_error_logs():
 def get_applications():
     """
     Retrieve applications from the database.
-    
+
     ---
     tags:
       - Admin
@@ -191,7 +191,7 @@ def get_applications():
 def del_form():
     """
     Delete an application from the database.
-    
+
     ---
     tags:
       - Admin
@@ -214,7 +214,7 @@ def del_form():
 def update_form():
     """
     Update an application in the database.
-    
+
     ---
     tags:
       - Admin
@@ -242,7 +242,7 @@ def update_form():
 def add_pet():
     """
     Add a new pet to the database.
-    
+
     ---
     tags:
       - Pets
@@ -275,7 +275,7 @@ def add_pet():
 def del_pet():
     """
     Delete a pet from the database.
-    
+
     ---
     tags:
       - Pets
@@ -298,7 +298,7 @@ def del_pet():
 def update_pet():
     """
     Update pet information in the database.
-    
+
     ---
     tags:
       - Pets
@@ -326,7 +326,7 @@ def update_pet():
 def create_visit():
     """
     Schedule a visit for a pet.
-    
+
     ---
     tags:
       - Visits
@@ -360,7 +360,7 @@ def create_visit():
 def read_visit():
     """
     Retrieve details of a scheduled visit.
-    
+
     ---
     tags:
       - Visits
@@ -388,7 +388,7 @@ def read_visit():
 def update_visit():
     """
     Update a scheduled visit.
-    
+
     ---
     tags:
       - Visits
@@ -417,7 +417,7 @@ def update_visit():
 def delete_visit():
     """
     Delete a scheduled visit.
-    
+
     ---
     tags:
       - Visits
@@ -440,7 +440,7 @@ def delete_visit():
 def filter_pets():
     """
     Filter pets based on breed, age, and location.
-    
+
     ---
     tags:
       - Pets

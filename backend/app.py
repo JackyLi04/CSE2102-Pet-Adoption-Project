@@ -48,7 +48,7 @@ def get_error_logs():
         dict: Error logs requested
         int: status code of the request
     """
-    error_logs, status_code = crud_main(request.args)
+    error_logs, status_code = db_read('error_logs',request.args)
     return jsonify(error_logs), status_code
 
 @app.route('/api/admin/applications/read_form', methods=['GET'])

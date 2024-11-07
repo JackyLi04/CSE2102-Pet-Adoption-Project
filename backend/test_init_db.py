@@ -1,5 +1,4 @@
 """Tests API calls related to CRUD operaations on database"""
-
 import pytest
 
 from app import app

@@ -12,5 +12,41 @@ https://www.figma.com/design/iYGB1PSSHGvtkzjco4go5b/Pet-Adoption-Web-App?node-id
 
 Docker Instructions:
 
-docker build -t Team11 backend <br/>
-docker run -d -p 5000:5000 Team11
+docker build -t team11 backend <br/>
+docker run -d -p 5000:5000 team11 <br/>
+relies on a .db file created upon docker build, current one in repo is ignored by docker via .dockerignore <br/><br/>
+
+For testing perform POST the following bodies on localhost:5000/api/db_query (using POSTMAN) <br/>
+{
+    "action": "create",
+    "table": "pets",
+    "user_id": "None",
+    "name": "Buddy",
+    "species": "golden retriever",
+    "breed": "placeholder",
+    "age": 19,
+    "status": "open"
+}<br/>
+{
+    "action": "read",
+    "table": "pets"
+}<br/>
+{
+    "action": "update",
+    "table": "pets",
+    "pet_id": 1,
+    "name": "Fluffy"
+}<br/>
+{
+    "action": "read",
+    "table": "pets"
+}<br/>
+{
+    "action": "delete",
+    "table": "pets",
+    "pet_id": 1
+}<br/>
+{
+    "action": "read",
+    "table": "pets"
+}<br/>

@@ -1,0 +1,31 @@
+on:
+  push:
+    branches:
+      - main
+      - develop
+    paths:
+      - frontend/**
+
+jobs:
+  react_lint:
+    name: Lint React app
+    runs-on: self-hosted
+    steps:
+      - name: Checkout the files
+        uses: actions/checkout@v2
+  
+      - name: Setup Node.js
+        uses: actions/setup-node@v2
+        with:
+          node-version: '20.3.1'
+  
+      - name: Install dependencies 
+        run: |
+          cd frontend
+          npm ci - ignore-scripts
+  
+      - name: Eslint
+        run: |
+          pwd
+          cd frontend
+          npm run lint

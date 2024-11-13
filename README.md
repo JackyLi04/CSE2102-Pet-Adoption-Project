@@ -51,7 +51,7 @@ For testing perform POST the following bodies on localhost:5000/api/db_query (us
     "table": "pets"
 }<br/>
 
-Frontend Instructions:
+Frontend Docker Instructions:
 
-npm install
-
+docker build -t team11 frontend
+docker run -d -p 1573:1573 team11

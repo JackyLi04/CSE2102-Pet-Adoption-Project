@@ -50,3 +50,8 @@ For testing perform POST the following bodies on localhost:5000/api/db_query (us
     "action": "read",
     "table": "pets"
 }<br/>
+
+Frontend Instructions:
+
+npm install
+

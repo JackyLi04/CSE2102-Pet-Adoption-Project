@@ -26,8 +26,13 @@ const PetList: React.FC = () => {
         }
         const data = await response.json();
         setPets(data);
-      } catch (err: any) {
-        setError(err.message);
+      }catch (err: unknown) {
+          // Check if the error is an instance of Error to access the message
+          if (err instanceof Error) {
+            setError(err.message);
+          } else {
+            setError('An unexpected error occurred');
+          }
       } finally {
         setLoading(false);
       }

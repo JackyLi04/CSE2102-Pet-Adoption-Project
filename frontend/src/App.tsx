@@ -10,7 +10,7 @@ function App() {
     <Router>
       <NavBar />
       <Routes>
-        <Route path="/" element={<h2>Welcome to Home</h2>} />
+        <Route path="/" element={<h2>Home</h2>} />
         <Route path="/admin/db" element={<AdminDB />} />
         <Route path="/pets" element={<PetList />} />
         <Route path="/contact" element={<h2>Contact Us</h2>} />

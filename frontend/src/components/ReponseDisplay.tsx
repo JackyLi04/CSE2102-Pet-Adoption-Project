@@ -2,7 +2,7 @@ import React from 'react';
 import { Card } from 'react-bootstrap';
 
 interface ResponseDisplayProps {
-  responseData: any;
+  responseData: unknown;
 }
 
 const ResponseDisplay: React.FC<ResponseDisplayProps> = ({ responseData }) => {

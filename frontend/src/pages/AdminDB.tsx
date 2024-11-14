@@ -24,8 +24,12 @@ const AdminDB: React.FC = () => {
       const result = await response.json();
       setResponseData(result);
       setError(null);
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err: unknown) {
+      if (err instanceof Error) {
+        setError(err.message);  // Safe to access `message` property
+      } else {
+        setError('An unknown error occurred');  // Handle other types of errors
+      }
       setResponseData(null);
     }
   };

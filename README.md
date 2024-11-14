@@ -53,5 +53,5 @@ For testing perform POST the following bodies on localhost:5000/api/db_query (us
 
 Frontend Docker Instructions:
 
-docker build -t team11 frontend
-docker run -d -p 1573:1573 team11
+docker build -t team11 frontend <br/>
+docker run -d -p 1573:1573 team11 <br/>

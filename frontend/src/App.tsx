@@ -3,6 +3,7 @@ import './App.css'
 
 import AdminDB from './pages/AdminDB';
 import PetList from './pages/PetList';
+import NavBar from './components/NavBar'
 
 function App() {
   return (

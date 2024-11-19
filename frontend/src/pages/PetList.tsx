@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Row, Col, Spinner, Alert } from 'react-bootstrap';
 import PetCard from '../components/PetCard';
+import './PetList.css'
 
 interface Pet {
   pet_id: number;
@@ -45,11 +46,11 @@ const PetList: React.FC = () => {
   if (error) return <Alert variant="danger">{error}</Alert>;
 
   return (
-    <div className="container mt-4">
+    <div className="full-width-container mt-4">
       <h2 className="text-center mb-4">Pet List</h2>
-      <Row className="justify-content-center">
+      <Row className="g-4 d-flex flex-wrap justify-content-center">
         {pets.map((pet) => (
-          <Col key={pet.pet_id} md={4} className="mb-4">
+          <Col key={pet.pet_id} md={4} className="d-flex justify-content-center">
             <PetCard pet={pet} />
           </Col>
         ))}

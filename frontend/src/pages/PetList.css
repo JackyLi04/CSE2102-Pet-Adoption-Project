@@ -1,6 +1,27 @@
-.pet-card {
-    border: 1px solid #ddd;
-    padding: 16px;
-    border-radius: 8px;
-    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+/* style each card to be consistent and handle wrapping */
+.pet-card.card {
+  width: 250px;
+  height: 350px;
+  overflow: hidden;
+  margin: 0 auto;
+  display:flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+  border-radius: 8px;
+}
+
+/* iphone consideration */
+@media (max-width: 768px){
+  .pet-card{
+    width: 200px;
+    height: 300px;
   }
+}
+
+.full-width-container{
+  border: 1px solid red;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}

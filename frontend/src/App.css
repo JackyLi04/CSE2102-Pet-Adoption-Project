@@ -40,3 +40,13 @@
 .read-the-docs {
   color: #888;
 }
+
+/* make navbar full length of screen 
+  increase specificity with chained class */
+.navbar.custom-navbar {
+  width: 100%;
+  margin: 0;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  border-radius: 0;
+}

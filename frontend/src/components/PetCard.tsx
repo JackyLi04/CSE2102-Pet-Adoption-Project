@@ -29,8 +29,6 @@ const PetCard: React.FC<PetCardProps> = ({ pet }) => {
           <strong>Age:</strong> {pet.age !== null ? `${pet.age} years` : 'Unknown'}
           <br />
           <strong>Status:</strong> {pet.status}
-          <br />
-          <strong>User ID:</strong> {pet.user_id}
         </Card.Text>
       </Card.Body>
     </Card>

@@ -1,0 +1,33 @@
+name: Frontend
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+    paths:
+      - frontend/**
+
+jobs:
+  react_lint:
+    name: Lint React app
+    runs-on: self-hosted
+    steps:
+      - name: Checkout the files
+        uses: actions/checkout@v3
+  
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 'latest'
+  
+      - name: Install dependencies 
+        run: |
+          cd frontend
+          npm ci - ignore-scripts
+  
+      - name: Eslint
+        run: |
+          pwd
+          cd frontend
+          npm run lint

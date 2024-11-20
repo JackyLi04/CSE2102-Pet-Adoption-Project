@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Row, Col, Spinner, Alert } from 'react-bootstrap';
 import PetCard from '../components/PetCard';
-import './PetList.css'
 import PetFilter from '../components/PetFilter';
 
 interface Pet {
@@ -21,12 +20,12 @@ const PetList: React.FC = () => {
   const [filters, setFilters] = useState<{
     species: string;
     breed: string;
-    age: number | null;
+    ageRange: string;
     status: string;
   }>({
     species: '',
     breed: '',
-    age: null,
+    ageRange: '',
     status: '',
   });
 
@@ -39,13 +38,12 @@ const PetList: React.FC = () => {
         }
         const data = await response.json();
         setPets(data);
-      }catch (err: unknown) {
-          // Check if the error is an instance of Error to access the message
-          if (err instanceof Error) {
-            setError(err.message);
-          } else {
-            setError('An unexpected error occurred');
-          }
+      } catch (err: unknown) {
+        if (err instanceof Error) {
+          setError(err.message);
+        } else {
+          setError('An unexpected error occurred');
+        }
       } finally {
         setLoading(false);
       }
@@ -57,18 +55,32 @@ const PetList: React.FC = () => {
   const handleFilterApply = (newFilters: {
     species: string;
     breed: string;
-    age: number | null;
+    ageRange: string;
     status: string;
   }) => {
     setFilters(newFilters);
   };
 
   const filteredPets = pets.filter((pet) => {
+    const isAgeInRange = () => {
+      if (!pet.age) return false; // Handle pets with no age data
+      switch (filters.ageRange) {
+        case '<1':
+          return pet.age < 1;
+        case '0-5':
+          return pet.age >= 0 && pet.age <= 5;
+        case '5+':
+          return pet.age > 5;
+        default:
+          return true;
+      }
+    };
+
     return (
-      (filters.species === '' || pet.species.toLowerCase().includes(filters.species.toLowerCase())) &&
-      (filters.breed === '' || (pet.breed ?? '').toLowerCase().includes(filters.breed.toLowerCase())) &&
-      (filters.age === null || pet.age === filters.age) &&
-      (filters.status === '' || pet.status.toLowerCase().includes(filters.status.toLowerCase()))
+      (filters.species === '' || pet.species.toLowerCase() === filters.species.toLowerCase()) &&
+      (filters.breed === '' || (pet.breed ?? '').toLowerCase() === filters.breed.toLowerCase()) &&
+      (filters.ageRange === '' || isAgeInRange()) &&
+      (filters.status === '' || pet.status.toLowerCase() === filters.status.toLowerCase())
     );
   });
 
@@ -76,14 +88,16 @@ const PetList: React.FC = () => {
   if (error) return <Alert variant="danger">{error}</Alert>;
 
   return (
-    <div className="full-width-container mt-4">
-      <h2 className="text-center mb-4 page-title">Every Pet Deserves a Loving Home,</h2><h2 className="page-title2">Adopt a Pet Today!</h2>
-      
+    <div className="container mt-4">
+      <h2 className="text-center mb-4">Pet List</h2>
+
+      {/* Filter Component */}
       <PetFilter onFilterApply={handleFilterApply} />
-      
+
+      {/* Pet Cards */}
       <Row className="g-4 d-flex flex-wrap justify-content-center">
         {filteredPets.map((pet) => (
-          <Col key={pet.pet_id} className="d-flex justify-content-center">
+          <Col key={pet.pet_id} md={4} className="d-flex justify-content-center">
             <PetCard pet={pet} />
           </Col>
         ))}

@@ -5,7 +5,7 @@ interface PetFilterProps {
   onFilterApply: (filters: {
     species: string;
     breed: string;
-    age: number | null;
+    ageRange: string;
     status: string;
   }) => void;
 }
@@ -17,14 +17,13 @@ const PetFilter: React.FC<PetFilterProps> = ({ onFilterApply }) => {
 
   const [species, setSpecies] = useState<string>('');
   const [breed, setBreed] = useState<string>('');
-  const [age, setAge] = useState<number | null>(null);
+  const [ageRange, setAgeRange] = useState<string>('');
   const [status, setStatus] = useState<string>('');
 
-  // Fetch species and status options on component mount
   useEffect(() => {
     const fetchFilterOptions = async () => {
       try {
-        const response = await fetch('/api/read_pets/options'); // Adjust endpoint as needed
+        const response = await fetch('/api/read_pets/options');
         if (!response.ok) {
           throw new Error('Failed to fetch filter options');
         }
@@ -39,12 +38,11 @@ const PetFilter: React.FC<PetFilterProps> = ({ onFilterApply }) => {
     fetchFilterOptions();
   }, []);
 
-  // Fetch breeds whenever species is selected
   useEffect(() => {
     const fetchBreeds = async () => {
       if (!species) {
-        setBreedOptions([]); // Clear breed options if no species is selected
-        setBreed(''); // Clear breed filter value
+        setBreedOptions([]);
+        setBreed('');
         return;
       }
 
@@ -55,7 +53,7 @@ const PetFilter: React.FC<PetFilterProps> = ({ onFilterApply }) => {
         }
         const data = await response.json();
         setBreedOptions(data.breeds || []);
-        setBreed(''); // Reset breed selection when species changes
+        setBreed('');
       } catch (error) {
         console.error(error);
         setBreedOptions([]);
@@ -66,17 +64,16 @@ const PetFilter: React.FC<PetFilterProps> = ({ onFilterApply }) => {
   }, [species]);
 
   const handleApplyFilters = () => {
-    // Trigger the parent component's filter function
-    onFilterApply({ species, breed, age, status });
+    onFilterApply({ species, breed, ageRange, status });
   };
 
   const handleClearFilters = () => {
     setSpecies('');
     setBreed('');
-    setAge(null);
+    setAgeRange('');
     setStatus('');
-    setBreedOptions([]); // Clear breed options
-    onFilterApply({ species: '', breed: '', age: null, status: '' });
+    setBreedOptions([]);
+    onFilterApply({ species: '', breed: '', ageRange: '', status: '' });
   };
 
   return (
@@ -104,7 +101,7 @@ const PetFilter: React.FC<PetFilterProps> = ({ onFilterApply }) => {
             <Form.Select
               value={breed}
               onChange={(e) => setBreed(e.target.value)}
-              disabled={!breedOptions.length} // Disable if no breeds are available
+              disabled={!breedOptions.length}
             >
               <option value="">All Breeds</option>
               {breedOptions.map((option) => (
@@ -116,16 +113,17 @@ const PetFilter: React.FC<PetFilterProps> = ({ onFilterApply }) => {
           </Form.Group>
         </Col>
         <Col md={3}>
-          <Form.Group controlId="filterAge">
-            <Form.Label>Age</Form.Label>
-            <Form.Control
-              type="number"
-              placeholder="Enter age"
-              value={age === null ? '' : age}
-              onChange={(e) =>
-                setAge(e.target.value === '' ? null : parseInt(e.target.value))
-              }
-            />
+          <Form.Group controlId="filterAgeRange">
+            <Form.Label>Age Range</Form.Label>
+            <Form.Select
+              value={ageRange}
+              onChange={(e) => setAgeRange(e.target.value)}
+            >
+              <option value="">All Ages</option>
+              <option value="<1">Less than 1 year</option>
+              <option value="0-5">0-5 years</option>
+              <option value="5+">5+ years</option>
+            </Form.Select>
           </Form.Group>
         </Col>
         <Col md={3}>

@@ -47,7 +47,7 @@ const PetList: React.FC = () => {
 
   return (
     <div className="full-width-container mt-4">
-      <h2 className="text-center mb-4 page-title">Pet List</h2>
+      <h2 className="text-center mb-4 page-title">Every Pet Deserves a Loving Home,</h2><h2 className="page-title2">Adopt a Pet Today!</h2>
       <Row className="g-4 d-flex flex-wrap justify-content-center">
         {pets.map((pet) => (
           <Col key={pet.pet_id} className="d-flex justify-content-center">

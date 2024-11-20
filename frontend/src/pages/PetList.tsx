@@ -54,7 +54,7 @@ const PetList: React.FC = () => {
     fetchPets();
   }, []);
 
-  const handleFilterChange = (newFilters: {
+  const handleFilterApply = (newFilters: {
     species: string;
     breed: string;
     age: number | null;
@@ -79,7 +79,7 @@ const PetList: React.FC = () => {
     <div className="full-width-container mt-4">
       <h2 className="text-center mb-4 page-title">Every Pet Deserves a Loving Home,</h2><h2 className="page-title2">Adopt a Pet Today!</h2>
       
-      <PetFilter onFilterChange={handleFilterChange} />
+      <PetFilter onFilterApply={handleFilterApply} />
       
       <Row className="g-4 d-flex flex-wrap justify-content-center">
         {filteredPets.map((pet) => (

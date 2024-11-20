@@ -38,14 +38,14 @@ const AdminDB: React.FC = () => {
     <div className="container mt-4">
       <h2 className="text-center mb-4">Admin DB Query</h2>
       <Row className="justify-content-center">
-        <Col md={6}>
+        <Col className ="d-flex justify-content-center">
           <Card>
             <Card.Body>
               <QueryForm onSubmit={handleQuerySubmit} />
             </Card.Body>
           </Card>
         </Col>
-        <Col md={6}>
+        <Col md={6} className="d-flex justify-content-center">
           {error && <ErrorDisplay error={error} />}
           {responseData && <ResponseDisplay responseData={responseData} />}
         </Col>

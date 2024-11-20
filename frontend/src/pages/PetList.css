@@ -21,7 +21,14 @@
 
 .full-width-container{
   border: 1px solid red;
+  min-height: calc(100vh - 56px);
   width: 100%;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
+  height: 100%;
+}
+
+.page-title{
+  padding: 16px 0px;
 }

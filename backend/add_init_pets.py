@@ -28,6 +28,6 @@ if __name__ == "__main__":
     add_pet("HavenHot", "Bird", "Parrot", 0.5, 'Available')
     add_pet("Gerald", "Snake", "Ball Python", 3, "Available")
     add_pet("Spot", "Dog", "Dalmation", 0.25, "Available")
-    add_pet("Polka Dot", "Cat", "Tortoiseshell", 9, "Available")
-    add_pet("Michaelangelo", "Turtle", "Red-Eared Slider", 13, "Unavaiable")
+    add_pet("PolkaDot", "Cat", "Tortoiseshell", 9, "Available")
+    add_pet("Michaelangelo", "Turtle", "Red-Eared Slider", 13, "Unavailable")
     add_pet("Rango", "Dog", "Australian Shepherd", 2, "Available")

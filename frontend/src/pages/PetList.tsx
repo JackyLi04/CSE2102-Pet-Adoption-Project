@@ -63,7 +63,7 @@ const PetList: React.FC = () => {
 
   const filteredPets = pets.filter((pet) => {
     const isAgeInRange = () => {
-      if (!pet.age) return false; // Handle pets with no age data
+      if (!pet.age) return false; 
       switch (filters.ageRange) {
         case '<1':
           return pet.age < 1;
@@ -89,12 +89,11 @@ const PetList: React.FC = () => {
 
   return (
     <div className="container mt-4">
-      <h2 className="text-center mb-4">Pet List</h2>
+      <h2 className="text-center mb-4 pet-page-title">Every Pet Deserves a Loving Home,</h2>
+      <h2 className = "text-center mb-4 pet-page-title2">Adopt Today!</h2>
 
-      {/* Filter Component */}
       <PetFilter onFilterApply={handleFilterApply} />
 
-      {/* Pet Cards */}
       <Row className="g-4 d-flex flex-wrap justify-content-center">
         {filteredPets.map((pet) => (
           <Col key={pet.pet_id} md={4} className="d-flex justify-content-center">

@@ -12,7 +12,8 @@ const Home: React.FC = () => {
   return (
     <div className="home-container">
       <div className="home-content">
-        <h1 className="home-title">Meet Your Best Friend Today!</h1>
+        <h1 className="home-title">Welcome to Adopt-A-Pet!</h1>
+        <h2 className="home-subtitle">Meet Your Best Friend Today!</h2>
         <button className="home-button" onClick={handleAdoptNow}>
           Adopt Now
         </button>

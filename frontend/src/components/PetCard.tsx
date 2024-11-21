@@ -1,5 +1,6 @@
 import React from 'react';
 import { Card } from 'react-bootstrap';
+import '../pages/PetList.css'
 
 interface Pet {
   pet_id: number;
@@ -17,7 +18,7 @@ interface PetCardProps {
 
 const PetCard: React.FC<PetCardProps> = ({ pet }) => {
   return (
-    <Card>
+    <Card className = "pet-card">
       <Card.Body>
         <Card.Title>{pet.name}</Card.Title>
         <Card.Text>
@@ -28,8 +29,6 @@ const PetCard: React.FC<PetCardProps> = ({ pet }) => {
           <strong>Age:</strong> {pet.age !== null ? `${pet.age} years` : 'Unknown'}
           <br />
           <strong>Status:</strong> {pet.status}
-          <br />
-          <strong>User ID:</strong> {pet.user_id}
         </Card.Text>
       </Card.Body>
     </Card>

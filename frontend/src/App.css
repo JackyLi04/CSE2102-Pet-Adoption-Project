@@ -40,3 +40,55 @@
 .read-the-docs {
   color: #888;
 }
+
+/* make navbar full length of screen 
+  increase specificity with chained class */
+.navbar.custom-navbar {
+  width: 100%;
+  margin: 0;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  border-radius: 0;
+}
+/* style each card to be consistent and handle wrapping */
+.pet-card.card {
+  width: 250px;
+  height: 350px;
+  overflow: hidden;
+  margin: 0 auto;
+  display:flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+  border-radius: 8px;
+}
+
+/* iphone consideration */
+@media (max-width: 768px){
+  .pet-card{
+    width: 200px;
+    height: 300px;
+  }
+}
+
+.full-width-container{
+  border: 1px solid red;
+  min-height: calc(100vh - 56px);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  height: 100%;
+}
+
+.page-title{
+  padding-top: 16px;
+  margin: 0;
+}
+
+.page-title2{
+  padding:0px;
+  margin: 16px;
+  color: black;
+  font-weight: 900;
+}

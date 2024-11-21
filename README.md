@@ -12,11 +12,9 @@ https://www.figma.com/design/iYGB1PSSHGvtkzjco4go5b/Pet-Adoption-Web-App?node-id
 
 Docker Instructions:
 
-docker build -t team11 backend <br/>
-docker run -d -p 5000:5000 team11 <br/>
-relies on a .db file created upon docker build, current one in repo is ignored by docker via .dockerignore <br/><br/>
+docker-compose up --build
 
-For testing perform POST the following bodies on localhost:5000/api/db_query (using POSTMAN) <br/>
+For testing perform POST the following bodies on localhost:5000/api/db_query (using POSTMAN or AdminDB page) <br/>
 {
     "action": "create",
     "table": "pets",
@@ -50,8 +48,3 @@ For testing perform POST the following bodies on localhost:5000/api/db_query (us
     "action": "read",
     "table": "pets"
 }<br/>
-
-Frontend Docker Instructions:
-
-docker build -t team11 frontend <br/>
-docker run -d -p 1573:1573 team11 <br/>

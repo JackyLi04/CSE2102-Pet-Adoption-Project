@@ -473,7 +473,35 @@ def filter_pets():
 @app.route('/api/read_pets/options', methods=['GET'])
 def get_pet_filter_options():
     """
-    Fetch unique options for pet filters (species, breeds, statuses).
+    ---
+    get:
+      summary: Fetch unique options for pet filters
+      description: Retrieve distinct species, breeds, and statuses from the pets database to use as filter options.
+      responses:
+        200:
+          description: A JSON object containing filter options.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  species:
+                    type: array
+                    items:
+                      type: string
+                    description: List of unique species available in the database.
+                  breeds:
+                    type: array
+                    items:
+                      type: string
+                    description: List of unique breeds available in the database.
+                  statuses:
+                    type: array
+                    items:
+                      type: string
+                    description: List of unique adoption statuses.
+        500:
+          description: Internal server error.
     """
     connection = sqlite3.connect('app_database.db')
     cursor = connection.cursor()
@@ -499,7 +527,34 @@ def get_pet_filter_options():
 @app.route('/api/read_pets/breeds', methods=['GET'])
 def get_breeds_by_species():
     """
-    Fetch unique breeds based on the selected species.
+    ---
+    get:
+      summary: Fetch unique breeds by species
+      description: Retrieve a list of unique breeds filtered by a specific species. If no species is provided, an empty list is returned.
+      parameters:
+        - name: species
+          in: query
+          required: false
+          description: The species to filter breeds by (e.g., Dog, Cat).
+          schema:
+            type: string
+      responses:
+        200:
+          description: A JSON object containing the list of breeds.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  breeds:
+                    type: array
+                    items:
+                      type: string
+                    description: List of breeds associated with the given species.
+        400:
+          description: Bad request. Missing or invalid species parameter.
+        500:
+          description: Internal server error.
     """
     species = request.args.get('species', None)
     connection = sqlite3.connect('app_database.db')

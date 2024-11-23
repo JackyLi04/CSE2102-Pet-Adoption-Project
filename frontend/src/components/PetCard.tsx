@@ -17,8 +17,14 @@ interface PetCardProps {
 }
 
 const PetCard: React.FC<PetCardProps> = ({ pet }) => {
+  const imagePath = `../images/${pet.name}.jpeg`
   return (
     <Card className = "pet-card">
+      <div className="pet-card-image">
+        <img src={imagePath} alt={pet.name} className="pet-card-img" onError={(e) => {
+          (e.target as HTMLImageElement).src = '../images/default.jpeg';
+        }} />
+      </div>
       <Card.Body>
         <Card.Title>{pet.name}</Card.Title>
         <Card.Text>

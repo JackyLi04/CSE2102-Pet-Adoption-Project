@@ -3,6 +3,8 @@ import './App.css'
 
 import AdminDB from './pages/AdminDB';
 import PetList from './pages/PetList';
+import Login from './pages/Login';
+import Scheduler from './pages/Scheduler';
 import NavBar from './components/NavBar'
 
 function App() {
@@ -13,9 +15,10 @@ function App() {
         <Route path="/" element={<h2>Home</h2>} />
         <Route path="/admin/db" element={<AdminDB />} />
         <Route path="/pets" element={<PetList />} />
+        <Route path="/appointments" element={<Scheduler />} />
         <Route path="/contact" element={<h2>Contact Us</h2>} />
         <Route path="/profile" element={<h2>Profile Page</h2>} />
-        <Route path="/signin" element={<h2>Sign In / Sign Up</h2>} />
+        <Route path="/login" element={<Login />} />
       </Routes>
     </Router>
   );

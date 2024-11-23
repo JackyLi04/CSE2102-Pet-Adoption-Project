@@ -18,6 +18,9 @@ const AppNavbar: React.FC = () => {
           <LinkContainer to="/pets">
             <Nav.Link>Pets</Nav.Link>
           </LinkContainer>
+          <LinkContainer to="/appointments">
+            <Nav.Link>Appointments</Nav.Link>
+          </LinkContainer>
           <LinkContainer to="/contact">
             <Nav.Link>Contact</Nav.Link>
           </LinkContainer>
@@ -26,8 +29,8 @@ const AppNavbar: React.FC = () => {
           <LinkContainer to="/profile">
             <Nav.Link>Profile</Nav.Link>
           </LinkContainer>
-          <LinkContainer to="/signin">
-            <Nav.Link>Sign In/Sign Up</Nav.Link>
+          <LinkContainer to="/login">
+            <Nav.Link>Login</Nav.Link>
           </LinkContainer>
         </Nav>
       </Navbar.Collapse>

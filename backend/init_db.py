@@ -64,6 +64,7 @@ def initialize_database():
         CREATE TABLE IF NOT EXISTS visits (
             visit_id INTEGER PRIMARY KEY,
             visit_time TEXT NOT NULL,
+            visit_date TEXT NOT NULL,
             user_id INTEGER NOT NULL,
             pet_id INTEGER NOT NULL,
             status TEXT NOT NULL,

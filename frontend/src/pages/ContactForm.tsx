@@ -13,7 +13,7 @@ const ContactForm: React.FC = () => {
     const payload = {
       action: 'create',
       table: 'error_logs',
-      user_id: 0, // Placeholder for user ID
+      user_id: 0, //Placeholder for user ID
       error_message: `User Email: ${email}\nPrompt: ${prompt}`,
       severity_level: severity,
     };
@@ -33,7 +33,7 @@ const ContactForm: React.FC = () => {
       setEmail('');
       setSeverity('low');
       setPrompt('');
-    } catch (error) {
+    } catch {
       setStatusMessage('There was an issue submitting your message. Please try again.');
     }
   };

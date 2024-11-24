@@ -2,6 +2,7 @@
 
 from flask import Flask, jsonify, request
 from flasgger import Swagger
+import sqlite3
 
 from db_crud.crud_main import crud_main
 from db_crud.create import db_create
@@ -468,6 +469,108 @@ def filter_pets():
     """
     filtered_pets, status_code = db_read("pets", request.args)
     return jsonify(filtered_pets), status_code
+
+@app.route('/api/read_pets/options', methods=['GET'])
+def get_pet_filter_options():
+    """
+    ---
+    get:
+      summary: Fetch unique options for pet filters
+      description: Retrieve distinct species, breeds, and statuses from the pets database to use as filter options.
+      responses:
+        200:
+          description: A JSON object containing filter options.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  species:
+                    type: array
+                    items:
+                      type: string
+                    description: List of unique species available in the database.
+                  breeds:
+                    type: array
+                    items:
+                      type: string
+                    description: List of unique breeds available in the database.
+                  statuses:
+                    type: array
+                    items:
+                      type: string
+                    description: List of unique adoption statuses.
+        500:
+          description: Internal server error.
+    """
+    connection = sqlite3.connect('app_database.db')
+    cursor = connection.cursor()
+
+    # Fetch unique options from the database
+    cursor.execute("SELECT DISTINCT species FROM pets")
+    species = [row[0] for row in cursor.fetchall()]
+
+    cursor.execute("SELECT DISTINCT breed FROM pets")
+    breeds = [row[0] for row in cursor.fetchall() if row[0] is not None]
+
+    cursor.execute("SELECT DISTINCT status FROM pets")
+    statuses = [row[0] for row in cursor.fetchall()]
+
+    connection.close()
+
+    return jsonify({
+        "species": species,
+        "breeds": breeds,
+        "statuses": statuses
+    }), 200
+
+@app.route('/api/read_pets/breeds', methods=['GET'])
+def get_breeds_by_species():
+    """
+    ---
+    get:
+      summary: Fetch unique breeds by species
+      description: Retrieve a list of unique breeds filtered by a specific species. If no species is provided, an empty list is returned.
+      parameters:
+        - name: species
+          in: query
+          required: false
+          description: The species to filter breeds by (e.g., Dog, Cat).
+          schema:
+            type: string
+      responses:
+        200:
+          description: A JSON object containing the list of breeds.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  breeds:
+                    type: array
+                    items:
+                      type: string
+                    description: List of breeds associated with the given species.
+        400:
+          description: Bad request. Missing or invalid species parameter.
+        500:
+          description: Internal server error.
+    """
+    species = request.args.get('species', None)
+    connection = sqlite3.connect('app_database.db')
+    cursor = connection.cursor()
+
+    if species:
+        # Fetch breeds specific to the given species
+        cursor.execute("SELECT DISTINCT breed FROM pets WHERE species = ?", (species,))
+    else:
+        # Fetch all breeds (if no species is provided, return empty for safety)
+        return jsonify({"breeds": []}), 200
+
+    breeds = [row[0] for row in cursor.fetchall() if row[0] is not None]
+    connection.close()
+
+    return jsonify({"breeds": breeds}), 200
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", debug=True)

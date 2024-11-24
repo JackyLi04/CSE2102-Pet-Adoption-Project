@@ -15,5 +15,7 @@ EXPOSE 5000
 #init databse
 RUN python -c "from init_db import initialize_database; initialize_database()"
 
+RUN python add_init_pets.py
+
 #start Flask app
 CMD [ "python", "app.py" ]

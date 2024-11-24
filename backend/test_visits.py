@@ -12,9 +12,8 @@ def test_create_visit():
     response = client.post('/api/create_visit', json={
         'pet_id': 1,
         'user_id': 1,
-        'visit_date': '2024-11-10',
+        'visit_date': '11-10-2024',
         'visit_time': '15:00:00',
-        'status': 'Scheduled'
     })
 
     # Step 2: Check the response for success status and presence of visit_id
@@ -34,9 +33,8 @@ def test_read_visit():
     assert response.status_code == 200
     assert response.json[0]['pet_id'] == 1
     assert response.json[0]['user_id'] == 1
-    assert response.json[0]['visit_date'] == '2024-11-10'
+    assert response.json[0]['visit_date'] == '11-10-2024'
     assert response.json[0]['visit_time'] == '15:00:00'
-    assert response.json[0]['status'] == 'Scheduled'
 
 
 def test_update_visit():
@@ -46,7 +44,7 @@ def test_update_visit():
     # Step 1: Send the request to update a visit
     response = client.post('/api/update_visit', json={
         'visit_id': 1,
-        'visit_date': '2024-11-15',
+        'visit_date': '11-10-2024',
         'visit_time': '15:00:00'
     })
 

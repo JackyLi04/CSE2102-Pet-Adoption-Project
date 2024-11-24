@@ -1,21 +1,36 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import CalendarComponent from '../components/Calendar';
 import AppointmentFormComponent from '../components/AppointmentForm';
 import { Container, Row, Col, Alert } from 'react-bootstrap';
-import './Appointments.css'; // Import the scoped CSS file
+import './Appointments.css';
 
 const Scheduler: React.FC = () => {
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [userId, setUserId] = useState<string | null>(null);
 
-  // Handle date selection from the calendar
-  const handleDateSelect = (date: Date) => {
-    setSelectedDate(date);
-  };
+  // Retrieve the user ID from sessionStorage on component mount
+  useEffect(() => {
+    const user = sessionStorage.getItem('user');
+    if (user) {
+      try {
+        const userData = JSON.parse(user);
+        setUserId(userData.userId || null);
+      } catch {
+        console.error('Failed to parse user data from sessionStorage');
+      }
+    }
+  }, []);
 
-  // Handle appointment form submission
-  const handleSubmit = async (formData: { petId: string; userId: string; visit_date: string; visit_time: string }) => {
+  const handleDateSelect = (date: Date) => setSelectedDate(date);
+
+  const handleSubmit = async (formData: {
+    petId: string;
+    userId: string;
+    visit_date: string;
+    visit_time: string;
+  }) => {
     setMessage(null);
     setError(null);
 
@@ -53,6 +68,7 @@ const Scheduler: React.FC = () => {
               {error && <Alert variant="danger">{error}</Alert>}
               <AppointmentFormComponent
                 selectedDate={selectedDate}
+                userId={userId || ''} // Pass userId to the form
                 onSubmit={handleSubmit}
               />
             </div>

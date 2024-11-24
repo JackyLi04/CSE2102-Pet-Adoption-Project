@@ -67,7 +67,6 @@ def initialize_database():
             visit_date TEXT NOT NULL,
             user_id INTEGER NOT NULL,
             pet_id INTEGER NOT NULL,
-            status TEXT NOT NULL,
             FOREIGN KEY (user_id) REFERENCES users(user_id)
             FOREIGN KEY (pet_id) REFERENCES pets(pet_id)
         )

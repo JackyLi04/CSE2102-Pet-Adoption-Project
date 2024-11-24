@@ -1,6 +1,6 @@
 /* Apply cream background to the entire page */
 html, body {
-  background-color: #e5ca9e; /* Cream-colored background */
+  background-color: #e5ca9e !important; /* Cream-colored background */
   margin: 0;
   padding: 0;
   width: 100%; /* Ensure full horizontal coverage */

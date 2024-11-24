@@ -26,8 +26,8 @@ const Scheduler: React.FC = () => {
   const handleDateSelect = (date: Date) => setSelectedDate(date);
 
   const handleSubmit = async (formData: {
-    petId: string;
-    userId: string;
+    pet_id: number;
+    user_id: number;
     visit_date: string;
     visit_time: string;
   }) => {

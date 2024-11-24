@@ -3,8 +3,8 @@ import { Form, Button } from 'react-bootstrap';
 
 interface AppointmentFormComponentProps {
   selectedDate?: Date | null;
-  userId?: string | null;
-  onSubmit: (formData: { petId: string; userId: string; visit_date: string; visit_time: string }) => void;
+  userId?: number | null;
+  onSubmit: (formData: { pet_id: number; user_id: number; visit_date: string; visit_time: string }) => void;
 }
 
 const AppointmentFormComponent: React.FC<AppointmentFormComponentProps> = ({
@@ -16,7 +16,7 @@ const AppointmentFormComponent: React.FC<AppointmentFormComponentProps> = ({
   const [visitDate, setVisitDate] = useState('');
   const [visitTime, setVisitTime] = useState('');
   const [localUserId, setLocalUserId] = useState(userId || ''); // Initialize with userId if provided
-  const [petOptions, setPetOptions] = useState<{ pet_id: string; name: string; breed: string }[]>([]);
+  const [petOptions, setPetOptions] = useState<{ pet_id: number; name: string; breed: string }[]>([]);
 
   // Update visitDate whenever selectedDate changes
   useEffect(() => {
@@ -68,8 +68,8 @@ const AppointmentFormComponent: React.FC<AppointmentFormComponentProps> = ({
     }
 
     const payload = {
-      petId: petId, // Keep as string to match type
-      userId: localUserId, // Keep as string to match type
+      pet_id: petId, // Keep as string to match type
+      user_id: localUserId, // Keep as string to match type
       visit_date: visitDate, // Use snake_case key as required
       visit_time: visitTime, // Use snake_case key as required
     };

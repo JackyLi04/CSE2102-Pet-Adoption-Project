@@ -40,7 +40,7 @@ const Login: React.FC = () => {
 
   return (
     <Container className="mt-5" style={{ maxWidth: '400px' }}>
-      <h2>Login</h2>
+      <h1>Login</h1>
       <LoginForm onLogin={handleLogin} error={error} />
     </Container>
   );

@@ -3,7 +3,9 @@
 import sqlite3
 
 from db_crud.helper.helper import generate_unique_id
+from input_validation import verify_input
 
+@verify_input
 def db_create(table, args):
     """Creates a new entry in the SQLite database
 

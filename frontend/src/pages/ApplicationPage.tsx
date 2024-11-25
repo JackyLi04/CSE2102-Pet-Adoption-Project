@@ -4,7 +4,7 @@ import ApplicationStatus from '../components/ApplicationStatus';
 
 const ApplicationPage: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
-  const [applicationStatus, setApplicationStatus] = useState('pending');
+  const [applicationStatus] = useState('pending');
   const [lastUpdated, setLastUpdated] = useState('');
 
   const handleFormSubmit = async (formData: string) => {

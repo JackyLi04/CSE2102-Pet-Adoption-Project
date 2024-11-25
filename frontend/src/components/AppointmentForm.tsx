@@ -48,7 +48,7 @@ const AppointmentFormComponent: React.FC<AppointmentFormComponentProps> = ({
     const endHour = 17;
 
     for (let hour = startHour; hour < endHour; hour++) {
-      for (let minutes of [0, 30]) {
+      for (const minutes of [0, 30]) {
         const time = `${String(hour).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:00`;
         options.push(time); // Add in HH:mm:ss format
       }

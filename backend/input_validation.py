@@ -38,7 +38,7 @@ TABLE_SCHEMAS = {
         'visit_time': 'TEXT',
         'user_id': 'INTEGER',
         'pet_id': 'INTEGER',
-        'status': 'TEXTL',
+        'visit_date': 'TEXT',
     }
 }
 

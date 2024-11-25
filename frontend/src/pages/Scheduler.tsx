@@ -8,7 +8,7 @@ const Scheduler: React.FC = () => {
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [userId, setUserId] = useState<string | null>(null);
+  const [userId, setUserId] = useState<number | null>(null);
 
   // Retrieve the user ID from sessionStorage on component mount
   useEffect(() => {
@@ -23,7 +23,9 @@ const Scheduler: React.FC = () => {
     }
   }, []);
 
-  const handleDateSelect = (date: Date) => setSelectedDate(date);
+  const handleDateSelect = (date: Date) =>{
+    setSelectedDate(date);
+  } 
 
   const handleSubmit = async (formData: {
     pet_id: number;
@@ -67,8 +69,8 @@ const Scheduler: React.FC = () => {
               {message && <Alert variant="success">{message}</Alert>}
               {error && <Alert variant="danger">{error}</Alert>}
               <AppointmentFormComponent
-                selectedDate={selectedDate}
-                userId={userId || ''} // Pass userId to the form
+                selectedDate={selectedDate ? selectedDate.toLocaleDateString('en-US') : null} // Format here
+                userId={userId}
                 onSubmit={handleSubmit}
               />
             </div>

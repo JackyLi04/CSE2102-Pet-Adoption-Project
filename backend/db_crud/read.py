@@ -1,7 +1,9 @@
 """Read operation helper function"""
 
 import sqlite3
+from input_validation import verify_input
 
+@verify_input
 def db_read(table, args):
     """Reads data in the database
 

@@ -4,7 +4,7 @@ from app import app
 
 def test_get_logs():
     '''Tests the get_logs api call
-    
+
     creates an error log entry, checks if there, then deletes it
     '''
     client = app.test_client()

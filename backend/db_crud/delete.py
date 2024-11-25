@@ -3,7 +3,9 @@
 import sqlite3
 
 from db_crud.helper.helper import find_entry_by_id
+from input_validation import verify_input
 
+@verify_input
 def db_delete(table, args):
     """Deletes an entry in the SQLite database
 

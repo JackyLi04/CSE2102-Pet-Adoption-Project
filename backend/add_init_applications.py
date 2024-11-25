@@ -1,10 +1,10 @@
-"""Add a pet to the database"""
+"""Add a application to the database"""
 
 from db_crud.create import db_create
 
 def add_application():
-    '''Creates a layout to add a new pet to the database for initial searching'''
-    # Define the JSON payload for the new pet
+    '''Creates a layout to add a new application to the database for initial searching'''
+    # Define the JSON payload for the new application
     app_data = {
     'user_id': 1,
     'questionnaire': 'Sample questionnaire content',

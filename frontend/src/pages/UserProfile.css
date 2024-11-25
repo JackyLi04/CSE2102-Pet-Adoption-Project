@@ -13,7 +13,7 @@
   justify-content: space-around;
   width: 100%;
   padding: 20px;
-  background-color: #e8ede9; /* Light beige */
+  background-color: #e8ede9; 
   border-radius: 15px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   margin-bottom: 20px;
@@ -50,7 +50,7 @@
   justify-content: space-around;
   width: 100%;
   padding: 20px;
-  background-color: #d7e8e3; /* Light mint */
+  background-color: #d7e8e3;
   border-radius: 15px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }

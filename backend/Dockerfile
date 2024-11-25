@@ -18,6 +18,7 @@ RUN python -c "from init_db import initialize_database; initialize_database()"
 RUN python add_init_pets.py
 RUN python add_init_applications.py
 RUN python add_init_users.py
+RUN python add_init_error.py
 RUN python add_init_visits.py
 
 #start Flask app

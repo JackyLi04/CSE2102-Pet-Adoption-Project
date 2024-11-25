@@ -7,6 +7,7 @@ const PRIMARY_KEYS: Record<string, string> = {
   users: 'user_id',
   applications: 'application_id',
   visits: 'visit_id',
+  error: 'error_id'
 };
 
 interface TableRow {
@@ -22,8 +23,8 @@ const AdminDB: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   useEffect(() => {
-    setFilteredData([]); // Reset filteredData when changing table
-    loadTableData(); // Load the new table data
+    setFilteredData([]);
+    loadTableData();
   }, [currentTable]);
 
   const loadTableData = async () => {
@@ -32,7 +33,6 @@ const AdminDB: React.FC = () => {
       setTableData(data);
       setFilteredData(data);
 
-      // Initialize a blank new entry with fields based on the current table structure
       if (data.length > 0) {
         const blankEntry: Record<string, string | number> = {};
         Object.keys(data[0]).forEach((key) => {
@@ -140,6 +140,7 @@ const AdminDB: React.FC = () => {
           <Button onClick={() => setCurrentTable('users')}>Users</Button>
           <Button onClick={() => setCurrentTable('applications')}>Applications</Button>
           <Button onClick={() => setCurrentTable('visits')}>Visits</Button>
+          <Button onClick={() => setCurrentTable('error_logs')}>Errors Logs</Button>
         </Col>
       </Row>
       {error && <p className="text-danger">{error}</p>}

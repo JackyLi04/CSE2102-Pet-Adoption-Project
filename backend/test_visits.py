@@ -12,8 +12,8 @@ def test_create_visit():
     response = client.post('/api/create_visit', json={
         'pet_id': 1,
         'user_id': 1,
-        'visit_time': '2024-11-10T15:00:00',
-        'status': 'Scheduled'
+        'visit_date': '11-10-2024',
+        'visit_time': '15:00:00',
     })
 
     # Step 2: Check the response for success status and presence of visit_id
@@ -33,8 +33,8 @@ def test_read_visit():
     assert response.status_code == 200
     assert response.json[0]['pet_id'] == 1
     assert response.json[0]['user_id'] == 1
-    assert response.json[0]['visit_time'] == '2024-11-10T15:00:00'
-    assert response.json[0]['status'] == 'Scheduled'
+    assert response.json[0]['visit_date'] == '11-10-2024'
+    assert response.json[0]['visit_time'] == '15:00:00'
 
 
 def test_update_visit():
@@ -44,19 +44,21 @@ def test_update_visit():
     # Step 1: Send the request to update a visit
     response = client.post('/api/update_visit', json={
         'visit_id': 1,
-        'visit_time': '2024-11-15T15:00:00'
+        'visit_date': '11-10-2024',
+        'visit_time': '15:00:00'
     })
 
     # Step 2: Check the response for success status and if entry was updated of a specific visit_id
     assert response.status_code == 200
     assert response.json['message'] == 'success | updated entry in visits'
 
+
 def test_delete_visit():
     """Tests entry deletion"""
 
     client = app.test_client()
 
-    #Step 1: Send the request to delete a visit
+    # Step 1: Send the request to delete a visit
     response = client.post('/api/delete_visit', json={
         'visit_id': 1,
     })
@@ -70,5 +72,5 @@ def test_delete_visit():
     })
     after_delete = len(response.json)
 
-    #Step 2: Check that the length of the visits table is 0
+    # Step 2: Check that the length of the visits table is 0
     assert after_delete == 0

@@ -1,10 +1,10 @@
-"""Add a pet to the database"""
+"""Add a user to the database"""
 
 from db_crud.create import db_create
 
 def add_user():
-    '''Creates a layout to add a new pet to the database for initial searching'''
-    # Define the JSON payload for the new pet
+    '''Creates a layout to add a new user to the database for initial searching'''
+    # Define the JSON payload for the new user
     app_data = {
     'username': 'testuser',
     'password': 'testpassword',

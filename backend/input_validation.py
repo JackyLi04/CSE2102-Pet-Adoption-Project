@@ -1,43 +1,44 @@
+"""Input Validation"""
+
 from functools import wraps
 
-# Define your table schemas or validation rules here
 TABLE_SCHEMAS = {
     'error_logs':{
-        'error_id': 'INTEGER NOT NULL',
+        'error_id': 'INTEGER',
         'timestamp': 'TEXT',
         'error_message': 'TEXT',
         'severity_level': 'TEXT', 
         'user_id': 'INTEGER'
     },
     'pets': {
-        'pet_id': 'INTEGER NOT NULL',
+        'pet_id': 'INTEGER',
         'user_id': 'INTEGER',
-        'name': 'TEXT NOT NULL',
+        'name': 'TEXT',
         'age': 'INTEGER',
-        'species': 'TEXT NOT NULL',
+        'species': 'TEXT',
         'breed': 'TEXT',
-        'status': 'TEXT NOT NULL'
+        'status': 'TEXT'
     },
     'users': {
-        'user_id': 'INTEGER NOT NULL',
-        'username': 'TEXT NOT NULL',
-        'password': 'TEXT NOT NULL',
+        'user_id': 'INTEGER',
+        'username': 'TEXT',
+        'password': 'TEXT',
         'data': 'TEXT',
     },
     'applications': {
-        'application_id': 'INTEGER NOT NULL',
-        'user_id': 'INTEGER NOT NULL',
+        'application_id': 'INTEGER',
+        'user_id': 'INTEGER',
         'questionnaire': 'TEXT',
         'status': 'TEXT',
         'last_updated': 'TEXT',
         'comments': 'TEXT'
     },
     'visits': {
-        'visit_id': 'INTEGER NOT NULL',
-        'visit_time': 'TEXT NOT NULL',
-        'user_id': 'INTEGER NOT NULL',
-        'pet_id': 'INTEGER NOT NULL',
-        'status': 'TEXT NOT NULL',
+        'visit_id': 'INTEGER',
+        'visit_time': 'TEXT',
+        'user_id': 'INTEGER',
+        'pet_id': 'INTEGER',
+        'status': 'TEXTL',
     }
 }
 
@@ -57,9 +58,9 @@ def validate_input(table, args=None):
             errors.append(f"Invalid column: {column}")
         else:
             expected_type = schema[column]
-            if expected_type == 'TEXT NOT NULL' and not isinstance(value, str):
+            if expected_type == 'TEXT' and not isinstance(value, str) and value is not None:
                 errors.append(f"Column '{column}' should be of type TEXT")
-            elif expected_type == 'INTEGER NOT NULL' and not isinstance(value, int):
+            elif expected_type == 'INTEGER' and not isinstance(value, int) and value is not None:
                 errors.append(f"Column '{column}' should be of type INTEGER")
 
     if errors:
@@ -73,7 +74,7 @@ def verify_input(func):
             validate_input(table, args)
         except ValueError as e:
             return {'message': f'Validation error | {str(e)}'}, 405
-        
+
         return func(table, args, *args_passed, **kwargs)
 
     return wrapper

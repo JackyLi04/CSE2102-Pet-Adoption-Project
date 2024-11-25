@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Row, Col, Spinner, Alert } from 'react-bootstrap';
 import PetCard from '../components/PetCard';
 import PetFilter from '../components/PetFilter';
+import './PetList.css';
 
 interface Pet {
   pet_id: number;
@@ -87,10 +88,12 @@ const PetList: React.FC = () => {
   if (loading) return <Spinner animation="border" variant="primary" />;
   if (error) return <Alert variant="danger">{error}</Alert>;
 
+  console.log('Rendering PetFilter with filters:', filters);
+
   return (
     <div className="container mt-4">
-      <h2 className="text-center mb-4 pet-page-title">Every Pet Deserves a Loving Home,</h2>
-      <h2 className = "text-center mb-4 pet-page-title2">Adopt Today!</h2>
+      <h2 className="text-center mb-4 page-title">Every Pet Deserves a Loving Home,</h2>
+      <h2 className = "text-center mb-4 page-title2">Adopt Today!</h2>
 
       <PetFilter onFilterApply={handleFilterApply} />
 

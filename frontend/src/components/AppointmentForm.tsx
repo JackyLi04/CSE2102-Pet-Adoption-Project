@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Form, Button } from 'react-bootstrap';
 
 interface AppointmentFormComponentProps {
-  selectedDate?: Date | null;
+  selectedDate?: string | null;
   userId?: number | null;
   onSubmit: (formData: { pet_id: number; user_id: number; visit_date: string; visit_time: string }) => void;
 }
@@ -12,16 +12,17 @@ const AppointmentFormComponent: React.FC<AppointmentFormComponentProps> = ({
   selectedDate,
   userId, // userId provided by the parent component
 }) => {
-  const [petId, setPetId] = useState('');
+  const [petId, setPetId] = useState(Number);
   const [visitDate, setVisitDate] = useState('');
   const [visitTime, setVisitTime] = useState('');
-  const [localUserId, setLocalUserId] = useState(userId || ''); // Initialize with userId if provided
+  const [localUserId, setLocalUserId] = useState(Number); // Initialize with userId if provided
   const [petOptions, setPetOptions] = useState<{ pet_id: number; name: string; breed: string }[]>([]);
 
   // Update visitDate whenever selectedDate changes
   useEffect(() => {
     if (selectedDate) {
-      const formattedDate = selectedDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+      const [month, day, year] = selectedDate.split('/');
+      const formattedDate = `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`; // YYYY-MM-DD
       setVisitDate(formattedDate);
     }
   }, [selectedDate]);
@@ -68,8 +69,8 @@ const AppointmentFormComponent: React.FC<AppointmentFormComponentProps> = ({
     }
 
     const payload = {
-      pet_id: petId, // Keep as string to match type
-      user_id: localUserId, // Keep as string to match type
+      pet_id: petId, 
+      user_id: localUserId, 
       visit_date: visitDate, // Use snake_case key as required
       visit_time: visitTime, // Use snake_case key as required
     };
@@ -84,7 +85,7 @@ const AppointmentFormComponent: React.FC<AppointmentFormComponentProps> = ({
         <Form.Label>Pet</Form.Label>
         <Form.Select
           value={petId}
-          onChange={(e) => setPetId(e.target.value)}
+          onChange={(e) => setPetId(Number(e.target.value))}
           required
         >
           <option value="" disabled>
@@ -103,7 +104,7 @@ const AppointmentFormComponent: React.FC<AppointmentFormComponentProps> = ({
         <Form.Control
           type="text"
           value={localUserId}
-          onChange={(e) => setLocalUserId(e.target.value)} // Allow manual override if needed
+          onChange={(e) => setLocalUserId(Number(e.target.value))} // Allow manual override if needed
           readOnly={!!userId} // Make read-only if userId is provided by parent
           required
         />
@@ -114,7 +115,7 @@ const AppointmentFormComponent: React.FC<AppointmentFormComponentProps> = ({
         <Form.Control
           type="date"
           value={visitDate}
-          onChange={(e) => setVisitDate(e.target.value)} // Update visitDate directly
+          onChange={(e) => setVisitDate(String(e.target.value))} // Update visitDate directly
           required
         />
       </Form.Group>

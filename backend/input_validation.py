@@ -7,7 +7,7 @@ TABLE_SCHEMAS = {
         'error_id': 'INTEGER',
         'timestamp': 'TEXT',
         'error_message': 'TEXT',
-        'severity_level': 'INTEGER', 
+        'severity_level': 'INTEGER',
         'user_id': 'INTEGER'
     },
     'pets': {

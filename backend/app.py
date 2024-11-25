@@ -112,7 +112,7 @@ def submit_application():
 def check_application(application_id):
     """
     Retrieve details of a specific application by its ID.
-    
+
     ---
     tags:
       - Applications
@@ -135,7 +135,7 @@ def check_application(application_id):
 def get_error_logs():
     """
     Retrieve error logs from the database.
-    
+
     ---
     tags:
       - Admin

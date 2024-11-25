@@ -5,6 +5,9 @@ interface UserProfileData {
   user_id: number;
   username: string;
   data?: string; 
+  location?: string;
+  occupation?: string;
+  bio?: string;
 }
 
 const UserProfile: React.FC = () => {
@@ -45,17 +48,22 @@ const UserProfile: React.FC = () => {
   if (error) return <div className="error">{error}</div>;
 
   return (
-    <div className="user-profile">
-      <h2>User Profile</h2>
-      {userProfile ? (
-        <div className="profile-details">
-          <p><strong>Username:</strong> {userProfile.username}</p>
-          <p><strong>User ID:</strong> {userProfile.user_id}</p>
-          <p><strong>Additional Data:</strong> {userProfile.data}</p>
+    <div className="user-profile-page">
+      <div className="main-profile-section">
+        <div className="profile-picture">150 x 150</div>
+        <div className="profile-info">
+          <h2>{userProfile?.username || 'User'}</h2>
+          <p>{userProfile?.location || 'Location'}</p>
+          <p>{userProfile?.occupation || 'Occupation'}</p>
         </div>
-      ) : (
-        <p>No profile data available</p>
-      )}
+      </div>
+
+      <div className="dashboard-section">
+        <button className="dashboard-button">Forms</button>
+        <button className="dashboard-button">Appointments</button>
+        <button className="dashboard-button">Pet List</button>
+        <button className="dashboard-button">Support</button>
+      </div>
     </div>
   );
 };

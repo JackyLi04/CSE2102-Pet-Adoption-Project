@@ -9,11 +9,15 @@ const PRIMARY_KEYS: Record<string, string> = {
   visits: 'visit_id',
 };
 
+interface TableRow {
+  [key: string]: string | number;
+}
+
 const AdminDB: React.FC = () => {
   const [currentTable, setCurrentTable] = useState<string>('pets');
-  const [tableData, setTableData] = useState<any[]>([]);
-  const [filteredData, setFilteredData] = useState<any[]>([]);
-  const [newEntry, setNewEntry] = useState<Record<string, any>>({});
+  const [tableData, setTableData] = useState<TableRow[]>([]);
+  const [filteredData, setFilteredData] = useState<TableRow[]>([]);
+  const [newEntry, setNewEntry] = useState<Record<string, string | number>>({});
   const [error, setError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState<string>('');
 
@@ -30,7 +34,7 @@ const AdminDB: React.FC = () => {
 
       // Initialize a blank new entry with fields based on the current table structure
       if (data.length > 0) {
-        const blankEntry: Record<string, any> = {};
+        const blankEntry: Record<string, string | number> = {};
         Object.keys(data[0]).forEach((key) => {
           blankEntry[key] = '';
         });
@@ -58,7 +62,7 @@ const AdminDB: React.FC = () => {
     );
   };
 
-  const handleNewEntryChange = (key: string, value: any) => {
+  const handleNewEntryChange = (key: string, value: number | string) => {
     setNewEntry((prev) => ({
       ...prev,
       [key]: value,
@@ -67,8 +71,17 @@ const AdminDB: React.FC = () => {
 
   const handleCreate = async () => {
     try {
-      await createEntry(currentTable, newEntry);
-      setNewEntry((prev) => Object.fromEntries(Object.keys(prev).map((key) => [key, ''])));
+      const primaryKey = PRIMARY_KEYS[currentTable];
+      const filteredEntry = Object.fromEntries(
+        Object.entries(newEntry).filter(([key]) => key !== primaryKey)
+      );
+  
+      await createEntry(currentTable, filteredEntry);
+
+      setNewEntry((prev) =>
+        Object.fromEntries(Object.keys(prev).map((key) => [key, key === primaryKey ? '' : '']))
+      );
+  
       loadTableData();
     } catch (err: unknown) {
       if (err instanceof Error) {
@@ -77,9 +90,9 @@ const AdminDB: React.FC = () => {
         setError('An unexpected error occurred');
       }
     }
-  };
+  };  
 
-  const handleUpdate = async (primary_key: string, id: number, field: string, value: any) => {
+  const handleUpdate = async (primary_key: string, id: number, field: string, value: number | string) => {
     try {
       await updateEntry(currentTable, primary_key, id, field, value);
       loadTableData();
@@ -201,7 +214,7 @@ const AdminDB: React.FC = () => {
             // Existing Data Rows
             filteredData.map((row) => {
               const primaryKey = PRIMARY_KEYS[currentTable];
-              const id = row[primaryKey];
+              const id = row[primaryKey] as number;
     
               const keys = reorderKeys(Object.keys(row), primaryKey);
     

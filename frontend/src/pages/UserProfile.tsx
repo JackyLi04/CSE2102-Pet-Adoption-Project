@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './UserProfile.css';
 
 interface UserProfileData {
   user_id: number;
   username: string;
-  data?: string; 
+  data?: string;
   location?: string;
   occupation?: string;
   bio?: string;
@@ -14,6 +15,8 @@ const UserProfile: React.FC = () => {
   const [userProfile, setUserProfile] = useState<UserProfileData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchUserProfile = async () => {
@@ -34,8 +37,12 @@ const UserProfile: React.FC = () => {
 
         const data = await response.json();
         setUserProfile(data[0]);
-      } catch (error) {
-        setError(error.message);
+      } catch (err) {
+        if (err instanceof Error) {
+          setError(err.message);
+        } else {
+          setError('An unexpected error occurred');
+        }
       } finally {
         setLoading(false);
       }
@@ -59,10 +66,18 @@ const UserProfile: React.FC = () => {
       </div>
 
       <div className="dashboard-section">
-        <button className="dashboard-button">Forms</button>
-        <button className="dashboard-button">Appointments</button>
-        <button className="dashboard-button">Pet List</button>
-        <button className="dashboard-button">Support</button>
+        <button
+          className="dashboard-button"
+          onClick={() => navigate('/user/application')}
+        >
+          Forms
+        </button>
+        <button
+          className="dashboard-button"
+          onClick={() => navigate('/contact')}
+        >
+          Support
+        </button>
       </div>
     </div>
   );

@@ -35,10 +35,10 @@ TABLE_SCHEMAS = {
     },
     'visits': {
         'visit_id': 'INTEGER',
-        'visit_time': 'TEXT',
-        'user_id': 'INTEGER',
-        'pet_id': 'INTEGER',
-        'visit_date': 'TEXT',
+        'visit_time': 'TIMESTAMP',
+        'user_id': 'INTEGER NOT NULL',
+        'pet_id': 'INTEGER NOT NULL',
+        'visit_date': 'TEXT NOT NULL',
     }
 }
 

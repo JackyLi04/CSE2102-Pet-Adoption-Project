@@ -8,8 +8,8 @@ def add_visit():
     visit_data = {
         'pet_id': 1,
         'user_id': 1,
-        'visit_time': '2024-11-10T15:00:00',
-        'status': 'Scheduled'
+        'visit_time': '(9:00:00)',
+        'visit_date': '12/14/24',
     }
 
     # Call the CRUD main function with the provided data

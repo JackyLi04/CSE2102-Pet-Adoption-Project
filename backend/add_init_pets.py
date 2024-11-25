@@ -3,6 +3,7 @@
 from db_crud.crud_main import crud_main
 
 def add_pet(name, species, breed, age, status):
+    '''Creates a layout to add a new pet to the database for initial searching'''
     # Define the JSON payload for the new pet
     pet_data = {
         "action": "create",

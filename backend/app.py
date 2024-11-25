@@ -1,8 +1,7 @@
 """Centralized location for app routes"""
-
+import sqlite3
 from flask import Flask, jsonify, request
 from flasgger import Swagger
-import sqlite3
 
 from db_crud.crud_main import crud_main
 from db_crud.create import db_create
@@ -113,7 +112,7 @@ def submit_application():
 def check_application(application_id):
     """
     Retrieve details of a specific application by its ID.
-
+    
     ---
     tags:
       - Applications
@@ -136,7 +135,7 @@ def check_application(application_id):
 def get_error_logs():
     """
     Retrieve error logs from the database.
-
+    
     ---
     tags:
       - Admin
@@ -476,7 +475,7 @@ def get_pet_filter_options():
     ---
     get:
       summary: Fetch unique options for pet filters
-      description: Retrieve distinct species, breeds, and statuses from the pets database to use as filter options.
+      description: Retrieve distinct characteristics from the pets database to filter with.
       responses:
         200:
           description: A JSON object containing filter options.
@@ -530,7 +529,7 @@ def get_breeds_by_species():
     ---
     get:
       summary: Fetch unique breeds by species
-      description: Retrieve a list of unique breeds filtered by a specific species. If no species is provided, an empty list is returned.
+      description: Retrieve a list of unique breeds filtered by a specific species.
       parameters:
         - name: species
           in: query

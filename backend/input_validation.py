@@ -38,7 +38,7 @@ TABLE_SCHEMAS = {
         'visit_time': 'TEXT',
         'user_id': 'INTEGER',
         'pet_id': 'INTEGER',
-        'status': 'TEXTL',
+        'status': 'TEXT',
     }
 }
 
@@ -72,8 +72,8 @@ def verify_input(func):
     def wrapper(table, args, *args_passed, **kwargs):
         try:
             validate_input(table, args)
-        except ValueError as e:
-            return {'message': f'Validation error | {str(e)}'}, 405
+        except ValueError as error:
+            return {'message': f'Validation error | {str(error)}'}, 405
 
         return func(table, args, *args_passed, **kwargs)
 

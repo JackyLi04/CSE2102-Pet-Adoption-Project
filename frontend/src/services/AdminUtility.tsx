@@ -6,7 +6,7 @@ export const fetchTableData = async (table: string) => {
   return response.json();
 };
 
-export const createEntry = async (table: string, data: any) => {
+export const createEntry = async (table: string, data: Record<string, string | number>) => {
   const response = await fetch(API_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -16,7 +16,7 @@ export const createEntry = async (table: string, data: any) => {
   return response.json();
 };
 
-export const updateEntry = async (table: string, primary_key: string, id: number, field: string, value: any) => {
+export const updateEntry = async (table: string, primary_key: string, id: number, field: string, value: number | string) => {
   const response = await fetch(API_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

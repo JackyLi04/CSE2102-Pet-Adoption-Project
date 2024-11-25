@@ -31,9 +31,6 @@ const AppNavbar: React.FC = () => {
           <LinkContainer to="/appointments">
             <Nav.Link>Appointments</Nav.Link>
           </LinkContainer>
-          <LinkContainer to="/contact">
-            <Nav.Link>Contact</Nav.Link>
-          </LinkContainer>
         </Nav>
         <Nav>
           {isLoggedIn ? (

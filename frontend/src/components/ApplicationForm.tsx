@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import './ApplicationForm.css';
 
 interface ApplicationFormProps {
   onSubmit: (formData: string) => void;

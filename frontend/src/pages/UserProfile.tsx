@@ -34,9 +34,13 @@ const UserProfile: React.FC = () => {
 
         const data = await response.json();
         setUserProfile(data[0]);
-      } catch (error) {
-        setError(error.message);
-      } finally {
+      } catch (err) {
+        if (err instanceof Error) {
+          setError(err.message);
+        } else {
+          setError('An unexpected error occurred');
+        }
+      }finally {
         setLoading(false);
       }
     };

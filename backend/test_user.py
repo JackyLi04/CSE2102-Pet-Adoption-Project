@@ -67,6 +67,8 @@ def test_check_application():
     'table': 'applications',
     'user_id': 1,
     'questionnaire': 'Sample questionnaire content',
+    'status': 'meh',
+    'last_updated': '12/21/12',
     'comments': 'Initial comment'
     })
 
